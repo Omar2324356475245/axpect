@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صيانة Elba | مركز axperts للصيانة</title>
+  <meta name="description" content="صيانة معتمدة لجميع أجهزة Elba – ثلاجات، غسالات، بوتاجازات، شاشات، ميكروويف. ضمان حقيقي وقطع غيار أصلية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== ELBA PAGE - Purple & Elegant ===== */
+    :root { --elba-purple: #6b2c91; --elba-gold: #d4af37; --elba-dark: #1a0f2e; --elba-light: #f8f5ff; }
+    .elba-hero {
+      position: relative; min-height: 85vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, #1a0f2e 0%, #2d1a4a 50%, #1a0f2e 100%);
+      overflow: hidden;
+    }
+    .elba-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(107,44,145,0.25) 0%, transparent 60%);
+    }
+    .elba-hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" opacity="0.04"><circle cx="20" cy="20" r="8" fill="none" stroke="white" stroke-width="0.5"/></svg>');
+      background-size: 40px 40px;
+    }
+    .elba-hero-content {
+      position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center; padding: 140px 24px 80px;
+    }
+    .elba-hero-text h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; color: #fff; margin-bottom: 20px; line-height: 1.3; }
+    .elba-hero-text h1 span { color: var(--elba-gold); display: block; font-size: clamp(2.5rem, 5vw, 4rem); text-shadow: 0 0 30px rgba(212,175,55,0.3); }
+    .elba-hero-text p { font-size: 1.1rem; color: rgba(255,255,255,0.75); margin-bottom: 32px; line-height: 1.8; }
+    .elba-hero-phones { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .elba-hero-phones .phone-chip { background: rgba(107,44,145,0.25); border: 1px solid rgba(212,175,55,0.3); color: #fff; padding: 12px 24px; border-radius: 50px; font-weight: 700; transition: all 0.3s ease; }
+    .elba-hero-phones .phone-chip:hover { background: rgba(107,44,145,0.4); border-color: var(--elba-gold); transform: translateY(-2px); }
+    .elba-hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .elba-hero-btns .btn-elba-gold { background: linear-gradient(135deg, var(--elba-purple) 0%, #8b3db8 100%); color: #fff; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; border: none; cursor: pointer; box-shadow: 0 4px 16px rgba(107,44,145,0.3); }
+    .elba-hero-btns .btn-elba-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(107,44,145,0.5); }
+    .elba-hero-btns .btn-elba-outline { background: transparent; color: #fff; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; border: 2px solid rgba(212,175,55,0.4); transition: all 0.3s ease; }
+    .elba-hero-btns .btn-elba-outline:hover { background: rgba(212,175,55,0.1); border-color: var(--elba-gold); }
+    .elba-hero-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .elba-hero-logo { width: 200px; height: auto; margin-bottom: 32px; filter: drop-shadow(0 8px 32px rgba(107,44,145,0.5)); animation: elbaGlow 3s ease-in-out infinite; }
+    @keyframes elbaGlow { 0%, 100% { filter: drop-shadow(0 8px 32px rgba(107,44,145,0.5)); } 50% { filter: drop-shadow(0 12px 40px rgba(212,175,55,0.4)); } }
+    .elba-hero-badge { background: rgba(107,44,145,0.2); border: 1px solid rgba(212,175,55,0.3); color: #fff; padding: 12px 28px; border-radius: 50px; font-size: 0.9rem; font-weight: 700; text-align: center; }
+    .elba-hero-badge i { color: var(--elba-gold); margin-left: 8px; }
+
+    /* Elba Services - Diamond Grid */
+    .elba-services { background: var(--elba-light); padding: 80px 0; }
+    .elba-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .elba-srv-card {
+      background: #fff; border-radius: 16px; padding: 36px 28px; border: 1px solid rgba(107,44,145,0.08);
+      transition: all 0.4s cubic-bezier(.22,1,.36,1); position: relative; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+    .elba-srv-card::before { content: ''; position: absolute; top: -2px; right: -2px; width: 40px; height: 40px; background: linear-gradient(135deg, var(--elba-gold) 0%, transparent 70%); opacity: 0; transition: opacity 0.3s ease; }
+    .elba-srv-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(107,44,145,0.1); border-color: rgba(107,44,145,0.2); }
+    .elba-srv-card:hover::before { opacity: 1; }
+    .elba-srv-icon { width: 64px; height: 64px; background: linear-gradient(135deg, rgba(107,44,145,0.1) 0%, rgba(107,44,145,0.2) 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--elba-purple); margin-bottom: 20px; transition: all 0.3s ease; }
+    .elba-srv-card:hover .elba-srv-icon { background: linear-gradient(135deg, var(--elba-purple) 0%, #8b3db8 100%); color: #fff; transform: scale(1.1) rotate(8deg); }
+    .elba-srv-card h3 { font-size: 1.15rem; font-weight: 800; color: var(--elba-dark); margin-bottom: 10px; }
+    .elba-srv-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.7; }
+    .elba-srv-phones a { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 700; color: var(--elba-purple); transition: color 0.3s ease; }
+    .elba-srv-phones a:hover { color: #8b3db8; text-decoration: underline; }
+    .elba-srv-phones a::before { content: '📞'; font-size: 0.8rem; }
+
+    /* Elba Features */
+    .elba-features { background: linear-gradient(135deg, var(--elba-dark) 0%, #2d1a4a 100%); padding: 60px 0; position: relative; overflow: hidden; }
+    .elba-features::before { content: ''; position: absolute; inset: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" opacity="0.05"><rect width="80" height="80" fill="none" stroke="white" stroke-width="0.5"/></svg>'); background-size: 80px 80px; }
+    .elba-features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; position: relative; z-index: 2; }
+    .elba-feature-item { color: #fff; }
+    .elba-feature-item i { font-size: 2.5rem; color: var(--elba-gold); margin-bottom: 16px; display: block; }
+    .elba-feature-item h4 { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; color: #fff; }
+    .elba-feature-item p { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+
+    /* Elba Stats */
+    .elba-stats { background: linear-gradient(135deg, var(--elba-dark) 0%, #2d1a4a 100%); padding: 50px 0; position: relative; overflow: hidden; border-top: 1px solid rgba(212,175,55,0.1); }
+    .elba-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; position: relative; z-index: 2; }
+    .elba-stat-item { color: #fff; }
+    .elba-stat-num { font-size: 2.5rem; font-weight: 900; color: var(--elba-gold); display: block; line-height: 1.1; margin-bottom: 8px; text-shadow: 0 0 20px rgba(212,175,55,0.3); }
+    .elba-stat-label { font-size: 0.9rem; color: rgba(255,255,255,0.7); font-weight: 600; }
+
+    /* Elba CTA */
+    .elba-cta { background: linear-gradient(135deg, var(--elba-purple) 0%, #8b3db8 100%); padding: 80px 0; text-align: center; position: relative; overflow: hidden; }
+    .elba-cta::before { content: ''; position: absolute; inset: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" opacity="0.08"><circle cx="30" cy="30" r="2" fill="white"/></svg>'); background-size: 60px 60px; }
+    .elba-cta-content { position: relative; z-index: 2; }
+    .elba-cta h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; color: #fff; margin-bottom: 16px; }
+    .elba-cta p { font-size: 1.1rem; color: rgba(255,255,255,0.85); margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .elba-cta-phones { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .elba-cta-phones a { background: rgba(255,255,255,0.15); border: 1px solid rgba(212,175,55,0.3); color: #fff; padding: 14px 28px; border-radius: 50px; font-weight: 800; font-size: 1.1rem; transition: all 0.3s ease; }
+    .elba-cta-phones a:hover { background: rgba(255,255,255,0.25); border-color: var(--elba-gold); transform: translateY(-2px); }
+    .elba-cta .btn-gold { background: linear-gradient(135deg, var(--elba-gold) 0%, #c49b2a 100%); color: var(--elba-dark); padding: 16px 40px; border-radius: 12px; font-weight: 800; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; }
+    .elba-cta .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(212,175,55,0.4); }
+
+    @media (max-width: 1024px) { .elba-hero-content { grid-template-columns: 1fr; text-align: center; gap: 40px; } .elba-hero-btns { justify-content: center; } .elba-hero-phones { justify-content: center; } .elba-services-grid { grid-template-columns: repeat(2, 1fr); } .elba-features-grid { grid-template-columns: repeat(2, 1fr); } .elba-stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) { .elba-hero { min-height: auto; } .elba-hero-content { padding: 120px 24px 60px; } .elba-services-grid { grid-template-columns: 1fr; } .elba-features-grid { grid-template-columns: 1fr; gap: 24px; } .elba-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } .elba-hero-logo { width: 150px; } }
+  </style>
+</head>
+<body>
+  <a class="wa-float" href="https://wa.me/201118367570" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.526 5.864L0 24l6.316-1.497A11.933 11.933 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 0 1-5.027-1.384l-.36-.214-3.742.888.938-3.645-.234-.375A9.801 9.801 0 0 1 2.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/></svg>
+    تواصل واتساب
+  </a>
+  <nav class="navbar" id="navbar"><div class="container"><div class="nav-inner">
+    <a href="index.html" class="brand"><div class="logo-box"><span class="logo-text"> axperts maintenance </span><span class="logo-sub">مركز الخدمه و الصيانة</span></div></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">الرئيسية</a></li><li><a href="brands.html">الماركات</a></li><li><a href="index.html#services">خدماتنا</a></li><li><a href="index.html#appliances">الأجهزة</a></li><li><a href="index.html#contact" class="nav-cta">اتصل بنا</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
+  </div></div></nav>
+
+  <section class="elba-hero"><div class="elba-hero-content container">
+    <div class="elba-hero-text">
+      <span class="hero-badge" style="background: rgba(107,44,145,0.2); border-color: var(--elba-gold); color: var(--elba-gold);">🔧 صيانة معتمدة</span>
+      <h1>صيانة <span>Elba</span></h1>
+      <p>فريق متخصص في صيانة جميع أجهزة Elba المنزلية. ثلاجات، غسالات، بوتاجازات، شاشات، ميكروويف. ضمان حقيقي وقطع غيار أصلية.</p>
+      <div class="elba-hero-phones">
+        <a class="phone-chip" href="tel:01118367570">📞 01118367570</a>
+        <a class="phone-chip" href="tel:01280004106">📞 01280004106</a>
+      </div>
+      <div class="elba-hero-btns">
+        <a class="btn-elba-gold" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز صيانة Elba</a>
+        <a class="btn-elba-outline" href="#elba-services"><i class="fas fa-list"></i> خدماتنا</a>
+      </div>
+    </div>
+    <div class="elba-hero-visual">
+      <img src="images/elba_logo.png" alt="Elba Logo" class="elba-hero-logo" />
+      <div class="elba-hero-badge"><i class="fas fa-shield-halved"></i> ضمان 12 شهر على الإصلاح</div>
+    </div>
+  </div></section>
+
+  <section class="elba-features"><div class="container"><div class="elba-features-grid">
+    <div class="elba-feature-item"><i class="fas fa-certificate"></i><h4>فنيون معتمدون</h4><p>فريق متخصص في صيانة أجهزة Elba</p></div>
+    <div class="elba-feature-item"><i class="fas fa-shield-halved"></i><h4>ضمان 12 شهر</h4><p>ضمان شامل على الإصلاح والقطع</p></div>
+    <div class="elba-feature-item"><i class="fas fa-clock"></i><h4>خدمة 24/7</h4><p>متاحون طوال أيام الأسبوع</p></div>
+    <div class="elba-feature-item"><i class="fas fa-star"></i><h4>قطع غيار أصلية</h4><p>نستخدم فقط قطع Elba الأصلية</p></div>
+  </div></div></section>
+
+  <section class="elba-services" id="elba-services"><div class="container">
+    <div class="section-head"><span class="sec-tag" style="background: rgba(107,44,145,0.1); color: var(--elba-purple); border-color: rgba(107,44,145,0.25);">خدمات Elba</span><h2>صيانة جميع أجهزة Elba</h2><p>نوفر خدمات صيانة متكاملة لجميع أجهزة Elba المنزلية بأعلى جودة</p></div>
+    <div class="elba-services-grid">
+      <div class="elba-srv-card"><div class="elba-srv-icon"><i class="fas fa-temperature-low"></i></div><h3>صيانة ثلاجات Elba</h3><p>إصلاح مشاكل التبريد، تغيير الكمبريسور، إصلاح تسريب الغاز، ومشاكل الثلاجة الذكية.</p><div class="elba-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="elba-srv-card"><div class="elba-srv-icon"><i class="fas fa-tshirt"></i></div><h3>صيانة غسالات Elba</h3><p>صيانة غسالات أتوماتيك وفوق أتوماتيك – مشاكل الدوران، التصريف، والإلكترونيات.</p><div class="elba-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="elba-srv-card"><div class="elba-srv-icon"><i class="fas fa-fire-burner"></i></div><h3>صيانة بوتاجازات Elba</h3><p>صيانة بوتاجازات غاز وكهرباء – إصلاح الشعلات، الترموستات، الفرن، والأعطال الكهربائية.</p><div class="elba-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="elba-srv-card"><div class="elba-srv-icon"><i class="fas fa-tv"></i></div><h3>صيانة شاشات Elba</h3><p>إصلاح شاشات LCD, LED – مشاكل الصوت والصورة، بورد الجهاز، ومداخل الـ HDMI.</p><div class="elba-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="elba-srv-card"><div class="elba-srv-icon"><i class="fas fa-wave-square"></i></div><h3>صيانة ميكروويف Elba</h3><p>إصلاح جميع أعطال أفران الميكروويف Elba – مشاكل التسخين، الباب، والإلكترونيات.</p><div class="elba-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="elba-srv-card"><div class="elba-srv-icon"><i class="fas fa-snowflake"></i></div><h3>صيانة ديب فريزر Elba</h3><p>إصلاح مشاكل التبريد، تسريب الغاز، تغيير الثرموستات، وصيانة الدوائر الكهربائية.</p><div class="elba-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+    </div>
+  </div></section>
+
+  <section class="elba-cta"><div class="elba-cta-content container">
+    <h2>احجز صيانة Elba الآن</h2><p>اتصل بنا الآن واحصل على خصم 20% على أول صيانة لأجهزة Elba</p>
+    <div class="elba-cta-phones"><a href="tel:01118367570">📞 01118367570</a><a href="tel:01280004106">📞 01280004106</a></div>
+    <a class="btn-gold" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> تواصل واتساب</a>
+  </div></section>
+
+  <footer class="footer">
+    <div class="footer-disclaimer"><p><i class="fas fa-shield-halved"></i> تنبيه: مركز axperts للصيانة هو مركز مستقل وليس توكيلاً رسمياً لأي شركة.</p></div>
+    <div class="container"><div class="footer-inner">
+      <div class="footer-brand"><div class="logo-text-footer">axperts</div><div class="logo-sub-footer">مركز الصيانة المعتمد</div><p>مركز axperts للصيانة – خبرة تتجاوز 15 عاماً في صيانة الأجهزة المنزلية.</p></div>
+      <div class="footer-links"><h4>روابط سريعة</h4><a href="index.html">الرئيسية</a><a href="brands.html">الماركات</a><a href="lg.html">صيانة LG</a><a href="samsung.html">صيانة Samsung</a></div>
+      <div class="footer-contact"><h4>تواصل معنا</h4><a href="tel:01118367570">📞 01118367570</a><a href="tel:01280004106">📞 01280004106</a><a href="https://wa.me/201118367570" target="_blank">💬 واتساب</a></div>
+    </div></div>
+    <div class="footer-bottom"><p>© 2025 مركز axperts للصيانة – جميع الحقوق محفوظة</p></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

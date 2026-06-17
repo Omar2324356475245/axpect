@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صيانة Hoover | مركز axperts للصيانة</title>
+  <meta name="description" content="صيانة معتمدة لجميع أجهزة Hoover – مكانس، غسالات، مكاوي، مكنسات كهربائية. ضمان حقيقي وقطع غيار أصلية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== HOOVER PAGE - Classic Red ===== */
+    :root { --hoover-red: #e31837; --hoover-dark: #1a0a0c; --hoover-light: #fff5f5; }
+    .hoover-hero {
+      position: relative; min-height: 85vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, #1a0a0c 0%, #3d0f14 50%, #1a0a0c 100%);
+      overflow: hidden;
+    }
+    .hoover-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(227,24,55,0.2) 0%, transparent 60%);
+    }
+    .hoover-hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" opacity="0.04"><circle cx="30" cy="30" r="25" fill="none" stroke="white" stroke-width="0.5"/></svg>');
+      background-size: 60px 60px;
+    }
+    .hoover-hero-content {
+      position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center; padding: 140px 24px 80px;
+    }
+    .hoover-hero-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; order: 2; }
+    .hoover-hero-logo { width: 200px; height: auto; margin-bottom: 32px; filter: drop-shadow(0 8px 32px rgba(227,24,55,0.4)); animation: hooverSpin 6s linear infinite; }
+    @keyframes hooverSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .hoover-hero-badge { background: rgba(227,24,55,0.15); border: 1px solid rgba(227,24,55,0.4); color: #fff; padding: 12px 28px; border-radius: 50px; font-size: 0.9rem; font-weight: 700; text-align: center; }
+    .hoover-hero-badge i { color: var(--hoover-red); margin-left: 8px; }
+    .hoover-hero-text { order: 1; }
+    .hoover-hero-text h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; color: #fff; margin-bottom: 20px; line-height: 1.3; }
+    .hoover-hero-text h1 span { color: var(--hoover-red); display: block; font-size: clamp(2.5rem, 5vw, 4rem); text-shadow: 0 0 30px rgba(227,24,55,0.3); }
+    .hoover-hero-text p { font-size: 1.1rem; color: rgba(255,255,255,0.75); margin-bottom: 32px; line-height: 1.8; }
+    .hoover-hero-phones { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .hoover-hero-phones .phone-chip { background: rgba(227,24,55,0.2); border: 1px solid rgba(227,24,55,0.5); color: #fff; padding: 12px 24px; border-radius: 50px; font-weight: 700; transition: all 0.3s ease; }
+    .hoover-hero-phones .phone-chip:hover { background: rgba(227,24,55,0.4); transform: translateY(-2px); }
+    .hoover-hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hoover-hero-btns .btn-hoover-red { background: linear-gradient(135deg, var(--hoover-red) 0%, #b31229 100%); color: #fff; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; border: none; cursor: pointer; box-shadow: 0 4px 16px rgba(227,24,55,0.3); }
+    .hoover-hero-btns .btn-hoover-red:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(227,24,55,0.5); }
+    .hoover-hero-btns .btn-hoover-outline { background: transparent; color: #fff; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; border: 2px solid rgba(227,24,55,0.4); transition: all 0.3s ease; }
+    .hoover-hero-btns .btn-hoover-outline:hover { background: rgba(227,24,55,0.1); border-color: var(--hoover-red); }
+
+    /* Hoover Services - 3x2 Grid */
+    .hoover-services { background: var(--hoover-light); padding: 80px 0; }
+    .hoover-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .hoover-srv-card {
+      background: #fff; border-radius: 20px; padding: 36px 28px; border: 1px solid rgba(227,24,55,0.1);
+      transition: all 0.4s cubic-bezier(.22,1,.36,1); position: relative; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+    .hoover-srv-card::before { content: ''; position: absolute; top: 0; right: 0; left: 0; height: 4px; background: linear-gradient(90deg, var(--hoover-red) 0%, #ff4d6a 100%); transform: scaleX(0); transition: transform 0.4s ease; }
+    .hoover-srv-card:hover { transform: translateY(-8px); box-shadow: 0 16px 48px rgba(227,24,55,0.12); }
+    .hoover-srv-card:hover::before { transform: scaleX(1); }
+    .hoover-srv-icon { width: 64px; height: 64px; background: linear-gradient(135deg, rgba(227,24,55,0.1) 0%, rgba(227,24,55,0.2) 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--hoover-red); margin-bottom: 20px; transition: all 0.3s ease; }
+    .hoover-srv-card:hover .hoover-srv-icon { background: linear-gradient(135deg, var(--hoover-red) 0%, #b31229 100%); color: #fff; transform: rotate(-8deg) scale(1.1); }
+    .hoover-srv-card h3 { font-size: 1.15rem; font-weight: 800; color: var(--hoover-dark); margin-bottom: 10px; }
+    .hoover-srv-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.7; }
+    .hoover-srv-phones a { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 700; color: var(--hoover-red); transition: color 0.3s ease; }
+    .hoover-srv-phones a:hover { color: #b31229; text-decoration: underline; }
+    .hoover-srv-phones a::before { content: '📞'; font-size: 0.8rem; }
+
+    /* Hoover Features */
+    .hoover-features { background: linear-gradient(135deg, var(--hoover-dark) 0%, #3d0f14 100%); padding: 60px 0; position: relative; overflow: hidden; }
+    .hoover-features::before { content: ''; position: absolute; inset: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="0.5"/></svg>'); background-size: 100px 100px; }
+    .hoover-features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; position: relative; z-index: 2; }
+    .hoover-feature-item { color: #fff; }
+    .hoover-feature-item i { font-size: 2.5rem; color: var(--hoover-red); margin-bottom: 16px; display: block; }
+    .hoover-feature-item h4 { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; color: #fff; }
+    .hoover-feature-item p { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+
+    /* Hoover Stats */
+    .hoover-stats { background: linear-gradient(135deg, var(--hoover-dark) 0%, #3d0f14 100%); padding: 50px 0; position: relative; overflow: hidden; border-top: 1px solid rgba(227,24,55,0.1); }
+    .hoover-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; position: relative; z-index: 2; }
+    .hoover-stat-item { color: #fff; }
+    .hoover-stat-num { font-size: 2.5rem; font-weight: 900; color: var(--hoover-red); display: block; line-height: 1.1; margin-bottom: 8px; text-shadow: 0 0 20px rgba(227,24,55,0.3); }
+    .hoover-stat-label { font-size: 0.9rem; color: rgba(255,255,255,0.7); font-weight: 600; }
+
+    /* Hoover CTA */
+    .hoover-cta { background: linear-gradient(135deg, var(--hoover-red) 0%, #b31229 100%); padding: 80px 0; text-align: center; position: relative; overflow: hidden; }
+    .hoover-cta::before { content: ''; position: absolute; inset: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" opacity="0.1"><circle cx="30" cy="30" r="2" fill="white"/></svg>'); background-size: 60px 60px; }
+    .hoover-cta-content { position: relative; z-index: 2; }
+    .hoover-cta h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; color: #fff; margin-bottom: 16px; }
+    .hoover-cta p { font-size: 1.1rem; color: rgba(255,255,255,0.85); margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .hoover-cta-phones { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .hoover-cta-phones a { background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4); color: #fff; padding: 14px 28px; border-radius: 50px; font-weight: 800; font-size: 1.1rem; transition: all 0.3s ease; }
+    .hoover-cta-phones a:hover { background: rgba(255,255,255,0.35); transform: translateY(-2px); }
+    .hoover-cta .btn-white { background: #fff; color: var(--hoover-red); padding: 16px 40px; border-radius: 12px; font-weight: 800; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; }
+    .hoover-cta .btn-white:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.2); }
+
+    @media (max-width: 1024px) { .hoover-hero-content { grid-template-columns: 1fr; text-align: center; gap: 40px; } .hoover-hero-visual { order: 1; } .hoover-hero-text { order: 2; } .hoover-hero-btns { justify-content: center; } .hoover-hero-phones { justify-content: center; } .hoover-services-grid { grid-template-columns: repeat(2, 1fr); } .hoover-features-grid { grid-template-columns: repeat(2, 1fr); } .hoover-stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) { .hoover-hero { min-height: auto; } .hoover-hero-content { padding: 120px 24px 60px; } .hoover-services-grid { grid-template-columns: 1fr; } .hoover-features-grid { grid-template-columns: 1fr; gap: 24px; } .hoover-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } .hoover-hero-logo { width: 150px; } }
+  </style>
+</head>
+<body>
+  <a class="wa-float" href="https://wa.me/201118367570" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.526 5.864L0 24l6.316-1.497A11.933 11.933 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 0 1-5.027-1.384l-.36-.214-3.742.888.938-3.645-.234-.375A9.801 9.801 0 0 1 2.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/></svg>
+    تواصل واتساب
+  </a>
+  <nav class="navbar" id="navbar"><div class="container"><div class="nav-inner">
+    <a href="index.html" class="brand"><div class="logo-box"><span class="logo-text"> axperts maintenance </span><span class="logo-sub">مركز الخدمه و الصيانة</span></div></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">الرئيسية</a></li><li><a href="brands.html">الماركات</a></li><li><a href="index.html#services">خدماتنا</a></li><li><a href="index.html#appliances">الأجهزة</a></li><li><a href="index.html#contact" class="nav-cta">اتصل بنا</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
+  </div></div></nav>
+
+  <section class="hoover-hero"><div class="hoover-hero-content container">
+    <div class="hoover-hero-visual">
+      <img src="images/hoover_logo.png" alt="Hoover Logo" class="hoover-hero-logo" />
+      <div class="hoover-hero-badge"><i class="fas fa-shield-halved"></i> ضمان 12 شهر على الإصلاح</div>
+    </div>
+    <div class="hoover-hero-text">
+      <span class="hero-badge" style="background: rgba(227,24,55,0.2); border-color: var(--hoover-red); color: var(--hoover-red);">🔧 صيانة معتمدة</span>
+      <h1>صيانة <span>Hoover</span></h1>
+      <p>فريق متخصص في صيانة جميع أجهزة Hoover المنزلية. مكانس كهربائية، غسالات، مكاوي، ومكنسات بالبخار. ضمان حقيقي وقطع غيار أصلية.</p>
+      <div class="hoover-hero-phones">
+        <a class="phone-chip" href="tel:01118367570">📞 01118367570</a>
+        <a class="phone-chip" href="tel:01280004106">📞 01280004106</a>
+      </div>
+      <div class="hoover-hero-btns">
+        <a class="btn-hoover-red" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز صيانة Hoover</a>
+        <a class="btn-hoover-outline" href="#hoover-services"><i class="fas fa-list"></i> خدماتنا</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="hoover-features"><div class="container"><div class="hoover-features-grid">
+    <div class="hoover-feature-item"><i class="fas fa-certificate"></i><h4>فنيون معتمدون</h4><p>فريق متخصص في صيانة أجهزة Hoover</p></div>
+    <div class="hoover-feature-item"><i class="fas fa-shield-halved"></i><h4>ضمان 12 شهر</h4><p>ضمان شامل على الإصلاح والقطع</p></div>
+    <div class="hoover-feature-item"><i class="fas fa-clock"></i><h4>خدمة 24/7</h4><p>متاحون طوال أيام الأسبوع</p></div>
+    <div class="hoover-feature-item"><i class="fas fa-star"></i><h4>قطع غيار أصلية</h4><p>نستخدم فقط قطع Hoover الأصلية</p></div>
+  </div></div></section>
+
+  <section class="hoover-services" id="hoover-services"><div class="container">
+    <div class="section-head"><span class="sec-tag" style="background: rgba(227,24,55,0.1); color: var(--hoover-red); border-color: rgba(227,24,55,0.25);">خدمات Hoover</span><h2>صيانة جميع أجهزة Hoover</h2><p>نوفر خدمات صيانة متكاملة لجميع أجهزة Hoover المنزلية بأعلى جودة</p></div>
+    <div class="hoover-services-grid">
+      <div class="hoover-srv-card"><div class="hoover-srv-icon"><i class="fas fa-broom"></i></div><h3>صيانة مكانس Hoover</h3><p>إصلاح جميع أعطال المكانس الكهربائية – مشاكل المحرك، الفلتر، الخرطوم، وقوة الشفط.</p><div class="hoover-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="hoover-srv-card"><div class="hoover-srv-icon"><i class="fas fa-tshirt"></i></div><h3>صيانة غسالات Hoover</h3><p>صيانة غسالات أتوماتيك – مشاكل الدوران، التصريف، الإلكترونيات، والأعطال الميكانيكية.</p><div class="hoover-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="hoover-srv-card"><div class="hoover-srv-icon"><i class="fas fa-temperature-high"></i></div><h3>صيانة مكاوي Hoover</h3><p>إصلاح مشاكل التسخين، البخار، الترموستات، وجميع أعطال المكاوي الكهربائية.</p><div class="hoover-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="hoover-srv-card"><div class="hoover-srv-icon"><i class="fas fa-wind"></i></div><h3>صيانة مكنسات بالبخار Hoover</h3><p>صيانة مكنسات البخار – مشاكل التسخين، ضغط البخار، ونظام التنظيف.</p><div class="hoover-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="hoover-srv-card"><div class="hoover-srv-icon"><i class="fas fa-snowflake"></i></div><h3>صيانة مجففات Hoover</h3><p>إصلاح مشاكل التجفيف، التسخين، الدوران، وأعطال الدوائر الكهربائية.</p><div class="hoover-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="hoover-srv-card"><div class="hoover-srv-icon"><i class="fas fa-hand-sparkles"></i></div><h3>صيانة أجهزة التنظيف Hoover</h3><p>صيانة جميع أجهزة التنظيف المنزلية – غسالات سجاد، منظفات الأرضيات، والبخاخات.</p><div class="hoover-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+    </div>
+  </div></section>
+
+  <section class="hoover-cta"><div class="hoover-cta-content container">
+    <h2>احجز صيانة Hoover الآن</h2><p>اتصل بنا الآن واحصل على خصم 20% على أول صيانة لأجهزة Hoover</p>
+    <div class="hoover-cta-phones"><a href="tel:01118367570">📞 01118367570</a><a href="tel:01280004106">📞 01280004106</a></div>
+    <a class="btn-white" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> تواصل واتساب</a>
+  </div></section>
+
+  <footer class="footer">
+    <div class="footer-disclaimer"><p><i class="fas fa-shield-halved"></i> تنبيه: مركز axperts للصيانة هو مركز مستقل وليس توكيلاً رسمياً لأي شركة.</p></div>
+    <div class="container"><div class="footer-inner">
+      <div class="footer-brand"><div class="logo-text-footer">axperts</div><div class="logo-sub-footer">مركز الصيانة المعتمد</div><p>مركز axperts للصيانة – خبرة تتجاوز 15 عاماً في صيانة الأجهزة المنزلية.</p></div>
+      <div class="footer-links"><h4>روابط سريعة</h4><a href="index.html">الرئيسية</a><a href="brands.html">الماركات</a><a href="lg.html">صيانة LG</a><a href="samsung.html">صيانة Samsung</a><a href="hoover.html">صيانة Hoover</a></div>
+      <div class="footer-contact"><h4>تواصل معنا</h4><a href="tel:01118367570">📞 01118367570</a><a href="tel:01280004106">📞 01280004106</a><a href="https://wa.me/201118367570" target="_blank">💬 واتساب</a></div>
+    </div></div>
+    <div class="footer-bottom"><p>© 2025 مركز axperts للصيانة – جميع الحقوق محفوظة</p></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

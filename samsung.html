@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صيانة Samsung | مركز axperts للصيانة</title>
+  <meta name="description" content="صيانة معتمدة لجميع أجهزة Samsung – ثلاجات، غسالات، تكييفات، شاشات، بوتاجازات، سخانات. ضمان حقيقي وقطع غيار أصلية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== SAMSUNG PAGE UNIQUE STYLES ===== */
+    :root {
+      --sam-primary: #1428a0;
+      --sam-primary-light: #1c4fd9;
+      --sam-accent: #00d2ff;
+      --sam-dark: #0a0e27;
+      --sam-gray: #f0f4ff;
+    }
+
+    /* Samsung Hero - Tech blue gradient with particles feel */
+    .sam-hero {
+      position: relative;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(160deg, #0a0e27 0%, #1428a0 50%, #0d1b3e 100%);
+      overflow: hidden;
+    }
+    .sam-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at 30% 20%, rgba(0,210,255,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(20,40,160,0.3) 0%, transparent 50%);
+    }
+    .sam-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" opacity="0.04"><polygon points="40,5 75,75 5,75" fill="none" stroke="white" stroke-width="0.5"/></svg>');
+      background-size: 80px 80px;
+    }
+    .sam-hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding: 140px 24px 80px;
+    }
+    .sam-hero-visual {
+      order: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .sam-hero-logo {
+      width: 220px;
+      height: auto;
+      margin-bottom: 32px;
+      filter: drop-shadow(0 8px 32px rgba(0,210,255,0.3));
+      animation: samFloat 4s ease-in-out infinite;
+    }
+    .sam-hero-badge {
+      background: rgba(0,210,255,0.1);
+      border: 1px solid rgba(0,210,255,0.3);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .sam-hero-badge i {
+      color: var(--sam-accent);
+      margin-left: 8px;
+    }
+    .sam-hero-text {
+      order: 1;
+    }
+    .sam-hero-text h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+    .sam-hero-text h1 span {
+      color: var(--sam-accent);
+      display: block;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      text-shadow: 0 0 30px rgba(0,210,255,0.3);
+    }
+    .sam-hero-text p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+    .sam-hero-phones {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .sam-hero-phones .phone-chip {
+      background: rgba(0,210,255,0.1);
+      border: 1px solid rgba(0,210,255,0.3);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+    .sam-hero-phones .phone-chip:hover {
+      background: rgba(0,210,255,0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,210,255,0.2);
+    }
+    .sam-hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .sam-hero-btns .btn-sam-blue {
+      background: linear-gradient(135deg, var(--sam-primary) 0%, var(--sam-primary-light) 100%);
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(20,40,160,0.3);
+    }
+    .sam-hero-btns .btn-sam-blue:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(20,40,160,0.5);
+    }
+    .sam-hero-btns .btn-sam-outline {
+      background: transparent;
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid rgba(0,210,255,0.4);
+      transition: all 0.3s ease;
+    }
+    .sam-hero-btns .btn-sam-outline:hover {
+      background: rgba(0,210,255,0.1);
+      border-color: var(--sam-accent);
+    }
+
+    @keyframes samFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Samsung Services - Horizontal cards with icons */
+    .sam-services {
+      background: var(--sam-gray);
+      padding: 80px 0;
+    }
+    .sam-services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .sam-srv-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 24px;
+      align-items: center;
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 32px;
+      border: 1px solid rgba(20,40,160,0.08);
+      transition: all 0.4s cubic-bezier(.22,1,.36,1);
+      position: relative;
+      overflow: hidden;
+    }
+    .sam-srv-item::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--sam-primary) 0%, var(--sam-accent) 100%);
+      transform: scaleY(0);
+      transition: transform 0.4s ease;
+    }
+    .sam-srv-item:hover {
+      transform: translateX(-8px);
+      box-shadow: 0 12px 40px rgba(20,40,160,0.1);
+    }
+    .sam-srv-item:hover::before {
+      transform: scaleY(1);
+    }
+    .sam-srv-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, rgba(20,40,160,0.08) 0%, rgba(0,210,255,0.08) 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--sam-primary);
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+    .sam-srv-item:hover .sam-srv-icon {
+      background: linear-gradient(135deg, var(--sam-primary) 0%, var(--sam-primary-light) 100%);
+      color: #fff;
+      transform: scale(1.1) rotate(5deg);
+    }
+    .sam-srv-info h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--sam-dark);
+      margin-bottom: 6px;
+    }
+    .sam-srv-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .sam-srv-action {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+    .sam-srv-action a {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--sam-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.3s ease;
+    }
+    .sam-srv-action a:hover {
+      color: var(--sam-primary-light);
+    }
+    .sam-srv-action a::before {
+      content: '📞';
+      font-size: 0.8rem;
+    }
+    .sam-srv-btn {
+      background: linear-gradient(135deg, var(--sam-primary) 0%, var(--sam-primary-light) 100%);
+      color: #ffffff !important;
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      letter-spacing: 0.5px;
+    }
+    .sam-srv-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(20,40,160,0.3);
+      
+    }
+
+    /* Samsung Stats Bar */
+    .sam-stats {
+      background: linear-gradient(135deg, var(--sam-dark) 0%, #1428a0 100%);
+      padding: 50px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .sam-stats::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="0.5"/></svg>');
+      background-size: 100px 100px;
+    }
+    .sam-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .sam-stat-item {
+      color: #fff;
+    }
+    .sam-stat-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--sam-accent);
+      display: block;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      text-shadow: 0 0 20px rgba(0,210,255,0.3);
+    }
+    .sam-stat-label {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      font-weight: 600;
+    }
+
+    /* Samsung CTA - Dark with glow */
+    .sam-cta {
+      background: var(--sam-dark);
+      padding: 80px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .sam-cta::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,210,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .sam-cta-content {
+      position: relative;
+      z-index: 2;
+    }
+    .sam-cta h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .sam-cta h2 span {
+      color: var(--sam-accent);
+    }
+    .sam-cta p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 32px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .sam-cta-phones {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .sam-cta-phones a {
+      background: rgba(0,210,255,0.1);
+      border: 1px solid rgba(0,210,255,0.3);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+    .sam-cta-phones a:hover {
+      background: rgba(0,210,255,0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(0,210,255,0.2);
+    }
+    .sam-cta .btn-glow {
+      background: linear-gradient(135deg, var(--sam-primary) 0%, var(--sam-accent) 100%);
+      color: #fff;
+      padding: 18px 44px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(20,40,160,0.3);
+    }
+    .sam-cta .btn-glow:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,210,255,0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sam-hero-content { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+      .sam-hero-visual { order: 1; }
+      .sam-hero-text { order: 2; }
+      .sam-hero-btns { justify-content: center; }
+      .sam-hero-phones { justify-content: center; }
+      .sam-stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .sam-srv-item { grid-template-columns: auto 1fr; }
+      .sam-srv-action { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; margin-top: 12px; }
+    }
+    @media (max-width: 768px) {
+      .sam-hero { min-height: auto; }
+      .sam-hero-content { padding: 120px 24px 60px; }
+      .sam-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .sam-stat-num { font-size: 2rem; }
+      .sam-srv-item { grid-template-columns: 1fr; text-align: center; }
+      .sam-srv-icon { margin: 0 auto; }
+      .sam-srv-action { flex-direction: column; align-items: center; }
+      .sam-hero-logo { width: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WhatsApp Float -->
+  <a class="wa-float" href="https://wa.me/201118367570" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.526 5.864L0 24l6.316-1.497A11.933 11.933 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 0 1-5.027-1.384l-.36-.214-3.742.888.938-3.645-.234-.375A9.801 9.801 0 0 1 2.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/>
+    </svg>
+    تواصل واتساب
+  </a>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="brand">
+          <div class="logo-box">
+            <span class="logo-text"> axperts maintenance </span>
+            <span class="logo-sub">مركز الخدمه و الصيانة</span>
+          </div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="brands.html">الماركات</a></li>
+          <li><a href="index.html#services">خدماتنا</a></li>
+          <li><a href="index.html#appliances">الأجهزة</a></li>
+          <li><a href="index.html#contact" class="nav-cta">اتصل بنا</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Samsung Hero -->
+  <section class="sam-hero">
+    <div class="sam-hero-content container">
+      <div class="sam-hero-visual">
+        <img src="images/samsung_logo.png" alt="Samsung Logo" class="sam-hero-logo" />
+        <div class="sam-hero-badge">
+          <i class="fas fa-shield-halved"></i> ضمان 12 شهر على الإصلاح
+        </div>
+      </div>
+      <div class="sam-hero-text">
+        <span class="hero-badge" style="background: rgba(0,210,255,0.1); border-color: var(--sam-accent); color: var(--sam-accent);">🔧 صيانة معتمدة</span>
+        <h1>صيانة <span>Samsung</span></h1>
+        <p>فريق متخصص في صيانة جميع أجهزة Samsung المنزلية. ثلاجات Family Hub، غسالات AddWash، تكييفات WindFree، شاشات QLED، وأكثر. ضمان حقيقي وقطع غيار أصلية.</p>
+        <div class="sam-hero-phones">
+          <a class="phone-chip" href="tel:01118367570">📞 01118367570</a>
+          <a class="phone-chip" href="tel:01280004106">📞 01280004106</a>
+        </div>
+        <div class="sam-hero-btns">
+          <a class="btn-sam-blue" href="https://wa.me/201118367570" target="_blank">
+            <i class="fab fa-whatsapp"></i> حجز صيانة Samsung
+          </a>
+          <a class="btn-sam-outline" href="#sam-services">
+            <i class="fas fa-list"></i> خدماتنا
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Samsung Stats -->
+  <section class="sam-stats">
+    <div class="container">
+      <div class="sam-stats-grid">
+        <div class="sam-stat-item">
+          <span class="sam-stat-num">+15</span>
+          <span class="sam-stat-label">سنة خبرة</span>
+        </div>
+        <div class="sam-stat-item">
+          <span class="sam-stat-num">+50K</span>
+          <span class="sam-stat-label">عميل راضٍ</span>
+        </div>
+        <div class="sam-stat-item">
+          <span class="sam-stat-num">100%</span>
+          <span class="sam-stat-label">ضمان على الصيانة</span>
+        </div>
+        <div class="sam-stat-item">
+          <span class="sam-stat-num">24/7</span>
+          <span class="sam-stat-label">دعم فني مستمر</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Samsung Services -->
+  <section class="sam-services" id="sam-services">
+    <div class="container">
+      <div class="section-head">
+        <span class="sec-tag" style="background: rgba(20,40,160,0.1); color: var(--sam-primary); border-color: rgba(20,40,160,0.25);">خدمات Samsung</span>
+        <h2>صيانة جميع أجهزة Samsung</h2>
+        <p>نوفر خدمات صيانة متكاملة لجميع أجهزة Samsung المنزلية بأعلى جودة</p>
+      </div>
+
+      <div class="sam-services-list">
+        <div class="sam-srv-item">
+          <div class="sam-srv-icon"><i class="fas fa-temperature-low"></i></div>
+          <div class="sam-srv-info">
+            <h3>صيانة ثلاجات Samsung</h3>
+            <p>إصلاح ثلاجات Family Hub وSide by Side – مشاكل التبريد، التجميد، الشاشة الذكية، والإنترنت.</p>
+          </div>
+          <div class="sam-srv-action">
+            <a href="tel:01118367570">01118367570</a>
+            <a href="tel:01280004106">01280004106</a>
+            <a class="sam-srv-btn" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز</a>
+          </div>
+        </div>
+
+        <div class="sam-srv-item">
+          <div class="sam-srv-icon"><i class="fas fa-tshirt"></i></div>
+          <div class="sam-srv-info">
+            <h3>صيانة غسالات Samsung</h3>
+            <p>صيانة غسالات AddWash وFlexWash – مشاكل الدوران، التصريف، الإيكو بابل، والإلكترونيات.</p>
+          </div>
+          <div class="sam-srv-action">
+            <a href="tel:01118367570">01118367570</a>
+            <a href="tel:01280004106">01280004106</a>
+            <a class="sam-srv-btn" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز</a>
+          </div>
+        </div>
+
+        <div class="sam-srv-item">
+          <div class="sam-srv-icon"><i class="fas fa-wind"></i></div>
+          <div class="sam-srv-info">
+            <h3>صيانة تكييفات Samsung</h3>
+            <p>صيانة تكييفات WindFree – تنظيف، شحن غاز، إصلاح أعطال، وصيانة الدوائر الإلكترونية.</p>
+          </div>
+          <div class="sam-srv-action">
+            <a href="tel:01118367570">01118367570</a>
+            <a href="tel:01280004106">01280004106</a>
+            <a class="sam-srv-btn" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز</a>
+          </div>
+        </div>
+
+        <div class="sam-srv-item">
+          <div class="sam-srv-icon"><i class="fas fa-tv"></i></div>
+          <div class="sam-srv-info">
+            <h3>صيانة شاشات Samsung</h3>
+            <p>إصلاح شاشات QLED وNeo QLED – مشاكل الصوت والصورة، Smart Hub، ومداخل الـ HDMI.</p>
+          </div>
+          <div class="sam-srv-action">
+            <a href="tel:01118367570">01118367570</a>
+            <a href="tel:01280004106">01280004106</a>
+            <a class="sam-srv-btn" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز</a>
+          </div>
+        </div>
+
+        <div class="sam-srv-item">
+          <div class="sam-srv-icon"><i class="fas fa-fire-burner"></i></div>
+          <div class="sam-srv-info">
+            <h3>صيانة بوتاجازات Samsung</h3>
+            <p>صيانة بوتاجازات غاز وكهرباء – إصلاح الشعلات، الترموستات، الفرن، والأعطال الكهربائية.</p>
+          </div>
+          <div class="sam-srv-action">
+            <a href="tel:01118367570">01118367570</a>
+            <a href="tel:01280004106">01280004106</a>
+            <a class="sam-srv-btn "  href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز</a>
+          </div>
+        </div>
+
+        <div class="sam-srv-item">
+          <div class="sam-srv-icon"><i class="fas fa-fire"></i></div>
+          <div class="sam-srv-info">
+            <h3>صيانة سخانات Samsung</h3>
+            <p>صيانة سخانات مياه كهربائية وغاز – جميع الأحجام والموديلات بضمان حقيقي.</p>
+          </div>
+          <div class="sam-srv-action">
+            <a href="tel:01118367570">01118367570</a>
+            <a href="tel:01280004106">01280004106</a>
+            <a class="sam-srv-btn" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Samsung CTA -->
+  <section class="sam-cta">
+    <div class="sam-cta-content container">
+      <h2>احجز صيانة <span>Samsung</span> الآن</h2>
+      <p>اتصل بنا الآن واحصل على خصم 20% على أول صيانة لأجهزة Samsung</p>
+      <div class="sam-cta-phones">
+        <a href="tel:01118367570">📞 01118367570</a>
+        <a href="tel:01280004106">📞 01280004106</a>
+      </div>
+      <a class="btn-glow" href="https://wa.me/201118367570" target="_blank">
+        <i class="fab fa-whatsapp"></i> تواصل واتساب
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-disclaimer">
+      <p><i class="fas fa-shield-halved"></i> تنبيه: مركز axperts للصيانة هو مركز مستقل وليس توكيلاً رسمياً لأي شركة.</p>
+    </div>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo-text-footer">axperts</div>
+          <div class="logo-sub-footer">مركز الصيانة المعتمد</div>
+          <p>مركز axperts للصيانة – خبرة تتجاوز 15 عاماً في صيانة الأجهزة المنزلية.</p>
+        </div>
+        <div class="footer-links">
+          <h4>روابط سريعة</h4>
+          <a href="index.html">الرئيسية</a>
+          <a href="brands.html">الماركات</a>
+          <a href="lg.html">صيانة LG</a>
+          <a href="samsung.html">صيانة Samsung</a>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <a href="tel:01118367570">📞 01118367570</a>
+          <a href="tel:01280004106">📞 01280004106</a>
+          <a href="https://wa.me/201118367570" target="_blank">💬 واتساب</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 مركز axperts للصيانة – جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

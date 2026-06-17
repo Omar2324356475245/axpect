@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صيانة Technogaz | مركز axperts للصيانة</title>
+  <meta name="description" content="صيانة معتمدة لجميع أجهزة Technogaz – بوتاجازات، أفران، شفاطات، سخانات. ضمان حقيقي وقطع غيار أصلية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== TECHNOGAZ PAGE - Green & Modern ===== */
+    :root { --tech-green: #00a651; --tech-dark: #0a1f0a; --tech-light: #f0fff5; }
+    .tech-hero {
+      position: relative; min-height: 85vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, #0a1f0a 0%, #1a3d1a 50%, #0a1f0a 100%);
+      overflow: hidden;
+    }
+    .tech-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(0,166,81,0.2) 0%, transparent 60%);
+    }
+    .tech-hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" opacity="0.04"><polygon points="30,5 55,55 5,55" fill="none" stroke="white" stroke-width="0.5"/></svg>');
+      background-size: 60px 60px;
+    }
+    .tech-hero-content {
+      position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center; padding: 140px 24px 80px;
+    }
+    .tech-hero-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; order: 2; }
+    .tech-hero-logo { width: 220px; height: auto; margin-bottom: 32px; filter: drop-shadow(0 8px 32px rgba(0,166,81,0.4)); animation: techSwing 3s ease-in-out infinite; }
+    @keyframes techSwing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    .tech-hero-badge { background: rgba(0,166,81,0.15); border: 1px solid rgba(0,166,81,0.4); color: #fff; padding: 12px 28px; border-radius: 50px; font-size: 0.9rem; font-weight: 700; text-align: center; }
+    .tech-hero-badge i { color: var(--tech-green); margin-left: 8px; }
+    .tech-hero-text { order: 1; }
+    .tech-hero-text h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; color: #fff; margin-bottom: 20px; line-height: 1.3; }
+    .tech-hero-text h1 span { color: var(--tech-green); display: block; font-size: clamp(2.5rem, 5vw, 4rem); text-shadow: 0 0 30px rgba(0,166,81,0.3); }
+    .tech-hero-text p { font-size: 1.1rem; color: rgba(255,255,255,0.75); margin-bottom: 32px; line-height: 1.8; }
+    .tech-hero-phones { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .tech-hero-phones .phone-chip { background: rgba(0,166,81,0.2); border: 1px solid rgba(0,166,81,0.5); color: #fff; padding: 12px 24px; border-radius: 50px; font-weight: 700; transition: all 0.3s ease; }
+    .tech-hero-phones .phone-chip:hover { background: rgba(0,166,81,0.4); transform: translateY(-2px); }
+    .tech-hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .tech-hero-btns .btn-tech-green { background: linear-gradient(135deg, var(--tech-green) 0%, #008f45 100%); color: #fff; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; border: none; cursor: pointer; box-shadow: 0 4px 16px rgba(0,166,81,0.3); }
+    .tech-hero-btns .btn-tech-green:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,166,81,0.5); }
+    .tech-hero-btns .btn-tech-outline { background: transparent; color: #fff; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; border: 2px solid rgba(0,166,81,0.4); transition: all 0.3s ease; }
+    .tech-hero-btns .btn-tech-outline:hover { background: rgba(0,166,81,0.1); border-color: var(--tech-green); }
+
+    /* Technogaz Services - 2x3 Grid with rounded corners */
+    .tech-services { background: var(--tech-light); padding: 80px 0; }
+    .tech-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .tech-srv-card {
+      background: #fff; border-radius: 24px; padding: 36px 28px; border: 1px solid rgba(0,166,81,0.1);
+      transition: all 0.4s cubic-bezier(.22,1,.36,1); position: relative; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+    .tech-srv-card::after { content: ''; position: absolute; top: 0; right: 0; width: 80px; height: 80px; background: linear-gradient(135deg, rgba(0,166,81,0.05) 0%, transparent 100%); border-radius: 0 0 0 80px; }
+    .tech-srv-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 50px rgba(0,166,81,0.12); }
+    .tech-srv-icon { width: 70px; height: 70px; background: linear-gradient(135deg, rgba(0,166,81,0.1) 0%, rgba(0,166,81,0.2) 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--tech-green); margin-bottom: 20px; transition: all 0.3s ease; position: relative; z-index: 1; }
+    .tech-srv-card:hover .tech-srv-icon { background: linear-gradient(135deg, var(--tech-green) 0%, #008f45 100%); color: #fff; transform: scale(1.1) rotate(-5deg); }
+    .tech-srv-card h3 { font-size: 1.15rem; font-weight: 800; color: var(--tech-dark); margin-bottom: 10px; }
+    .tech-srv-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.7; }
+    .tech-srv-phones a { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 700; color: var(--tech-green); transition: color 0.3s ease; }
+    .tech-srv-phones a:hover { color: #008f45; text-decoration: underline; }
+    .tech-srv-phones a::before { content: '📞'; font-size: 0.8rem; }
+
+    /* Technogaz Stats */
+    .tech-stats { background: linear-gradient(135deg, var(--tech-dark) 0%, #1a3d1a 100%); padding: 50px 0; position: relative; overflow: hidden; }
+    .tech-stats::before { content: ''; position: absolute; inset: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><circle cx="50" cy="50" r="35" fill="none" stroke="white" stroke-width="0.5"/></svg>'); background-size: 100px 100px; }
+    .tech-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; position: relative; z-index: 2; }
+    .tech-stat-item { color: #fff; }
+    .tech-stat-num { font-size: 2.5rem; font-weight: 900; color: var(--tech-green); display: block; line-height: 1.1; margin-bottom: 8px; text-shadow: 0 0 20px rgba(0,166,81,0.3); }
+    .tech-stat-label { font-size: 0.9rem; color: rgba(255,255,255,0.7); font-weight: 600; }
+
+    /* Technogaz CTA */
+    .tech-cta { background: linear-gradient(135deg, var(--tech-green) 0%, #008f45 100%); padding: 80px 0; text-align: center; position: relative; overflow: hidden; }
+    .tech-cta::before { content: ''; position: absolute; inset: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" opacity="0.1"><circle cx="30" cy="30" r="2" fill="white"/></svg>'); background-size: 60px 60px; }
+    .tech-cta-content { position: relative; z-index: 2; }
+    .tech-cta h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; color: #fff; margin-bottom: 16px; }
+    .tech-cta p { font-size: 1.1rem; color: rgba(255,255,255,0.85); margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .tech-cta-phones { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .tech-cta-phones a { background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4); color: #fff; padding: 14px 28px; border-radius: 50px; font-weight: 800; font-size: 1.1rem; transition: all 0.3s ease; }
+    .tech-cta-phones a:hover { background: rgba(255,255,255,0.35); transform: translateY(-2px); }
+    .tech-cta .btn-white { background: #fff; color: var(--tech-green); padding: 16px 40px; border-radius: 12px; font-weight: 800; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; }
+    .tech-cta .btn-white:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.2); }
+
+    @media (max-width: 1024px) { .tech-hero-content { grid-template-columns: 1fr; text-align: center; gap: 40px; } .tech-hero-visual { order: 1; } .tech-hero-text { order: 2; } .tech-hero-btns { justify-content: center; } .tech-hero-phones { justify-content: center; } .tech-services-grid { grid-template-columns: repeat(2, 1fr); } .tech-stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) { .tech-hero { min-height: auto; } .tech-hero-content { padding: 120px 24px 60px; } .tech-services-grid { grid-template-columns: 1fr; } .tech-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } .tech-hero-logo { width: 160px; } }
+  </style>
+</head>
+<body>
+  <a class="wa-float" href="https://wa.me/201118367570" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.526 5.864L0 24l6.316-1.497A11.933 11.933 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 0 1-5.027-1.384l-.36-.214-3.742.888.938-3.645-.234-.375A9.801 9.801 0 0 1 2.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/></svg>
+    تواصل واتساب
+  </a>
+  <nav class="navbar" id="navbar"><div class="container"><div class="nav-inner">
+    <a href="index.html" class="brand"><div class="logo-box"><span class="logo-text"> axperts maintenance </span><span class="logo-sub">مركز الخدمه و الصيانة</span></div></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">الرئيسية</a></li><li><a href="brands.html">الماركات</a></li><li><a href="index.html#services">خدماتنا</a></li><li><a href="index.html#appliances">الأجهزة</a></li><li><a href="index.html#contact" class="nav-cta">اتصل بنا</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
+  </div></div></nav>
+
+  <section class="tech-hero"><div class="tech-hero-content container">
+    <div class="tech-hero-visual">
+      <img src="images/technogaz_logo.png" alt="Technogaz Logo" class="tech-hero-logo" />
+      <div class="tech-hero-badge"><i class="fas fa-shield-halved"></i> ضمان 12 شهر على الإصلاح</div>
+    </div>
+    <div class="tech-hero-text">
+      <span class="hero-badge" style="background: rgba(0,166,81,0.2); border-color: var(--tech-green); color: var(--tech-green);">🔧 صيانة معتمدة</span>
+      <h1>صيانة <span>Technogaz</span></h1>
+      <p>فريق متخصص في صيانة جميع أجهزة Technogaz المنزلية. بوتاجازات، أفران، شفاطات، سخانات. ضمان حقيقي وقطع غيار أصلية.</p>
+      <div class="tech-hero-phones">
+        <a class="phone-chip" href="tel:01118367570">📞 01118367570</a>
+        <a class="phone-chip" href="tel:01280004106">📞 01280004106</a>
+      </div>
+      <div class="tech-hero-btns">
+        <a class="btn-tech-green" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز صيانة Technogaz</a>
+        <a class="btn-tech-outline" href="#tech-services"><i class="fas fa-list"></i> خدماتنا</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="tech-stats"><div class="container"><div class="tech-stats-grid">
+    <div class="tech-stat-item"><span class="tech-stat-num">+15</span><span class="tech-stat-label">سنة خبرة</span></div>
+    <div class="tech-stat-item"><span class="tech-stat-num">+50K</span><span class="tech-stat-label">عميل راضٍ</span></div>
+    <div class="tech-stat-item"><span class="tech-stat-num">100%</span><span class="tech-stat-label">ضمان على الصيانة</span></div>
+    <div class="tech-stat-item"><span class="tech-stat-num">24/7</span><span class="tech-stat-label">دعم فني مستمر</span></div>
+  </div></div></section>
+
+  <section class="tech-services" id="tech-services"><div class="container">
+    <div class="section-head"><span class="sec-tag" style="background: rgba(0,166,81,0.1); color: var(--tech-green); border-color: rgba(0,166,81,0.25);">خدمات Technogaz</span><h2>صيانة جميع أجهزة Technogaz</h2><p>نوفر خدمات صيانة متكاملة لجميع أجهزة Technogaz المنزلية بأعلى جودة</p></div>
+    <div class="tech-services-grid">
+      <div class="tech-srv-card"><div class="tech-srv-icon"><i class="fas fa-fire-burner"></i></div><h3>صيانة بوتاجازات Technogaz</h3><p>صيانة بوتاجازات غاز وكهرباء – إصلاح الشعلات، الترموستات، الفرن، والأعطال الكهربائية.</p><div class="tech-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="tech-srv-card"><div class="tech-srv-icon"><i class="fas fa-fire"></i></div><h3>صيانة أفران Technogaz</h3><p>إصلاح أعطال الأفران – مشاكل التسخين، الباب، المروحة، والتحكم في الحرارة.</p><div class="tech-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="tech-srv-card"><div class="tech-srv-icon"><i class="fas fa-wind"></i></div><h3>صيانة شفاطات Technogaz</h3><p>تنظيف وإصلاح شفاطات المطبخ – مشاكل المروحة، الإضاءة، والفلاتر.</p><div class="tech-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="tech-srv-card"><div class="tech-srv-icon"><i class="fas fa-temperature-high"></i></div><h3>صيانة سخانات Technogaz</h3><p>صيانة سخانات مياه كهربائية وغاز – جميع الأحجام والموديلات بضمان حقيقي.</p><div class="tech-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="tech-srv-card"><div class="tech-srv-icon"><i class="fas fa-utensils"></i></div><h3>صيانة غسالات أطباق Technogaz</h3><p>إصلاح الضخ والتصريف والإلكترونيات في غسالات الأطباق.</p><div class="tech-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+      <div class="tech-srv-card"><div class="tech-srv-icon"><i class="fas fa-fan"></i></div><h3>صيانة مدافئ Technogaz</h3><p>إصلاح مشاكل التسخين، التحكم في الحرارة، وأعطال الدوائر الكهربائية.</p><div class="tech-srv-phones"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a></div></div>
+    </div>
+  </div></section>
+
+  <section class="tech-cta"><div class="tech-cta-content container">
+    <h2>احجز صيانة Technogaz الآن</h2><p>اتصل بنا الآن واحصل على خصم 20% على أول صيانة لأجهزة Technogaz</p>
+    <div class="tech-cta-phones"><a href="tel:01118367570">📞 01118367570</a><a href="tel:01280004106">📞 01280004106</a></div>
+    <a class="btn-white" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> تواصل واتساب</a>
+  </div></section>
+
+  <footer class="footer">
+    <div class="footer-disclaimer"><p><i class="fas fa-shield-halved"></i> تنبيه: مركز axperts للصيانة هو مركز مستقل وليس توكيلاً رسمياً لأي شركة.</p></div>
+    <div class="container"><div class="footer-inner">
+      <div class="footer-brand"><div class="logo-text-footer">axperts</div><div class="logo-sub-footer">مركز الصيانة المعتمد</div><p>مركز axperts للصيانة – خبرة تتجاوز 15 عاماً في صيانة الأجهزة المنزلية.</p></div>
+      <div class="footer-links"><h4>روابط سريعة</h4><a href="index.html">الرئيسية</a><a href="brands.html">الماركات</a><a href="lg.html">صيانة LG</a><a href="samsung.html">صيانة Samsung</a></div>
+      <div class="footer-contact"><h4>تواصل معنا</h4><a href="tel:01118367570">📞 01118367570</a><a href="tel:01280004106">📞 01280004106</a><a href="https://wa.me/201118367570" target="_blank">💬 واتساب</a></div>
+    </div></div>
+    <div class="footer-bottom"><p>© 2025 مركز axperts للصيانة – جميع الحقوق محفوظة</p></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صيانة LG | مركز axperts للصيانة</title>
+  <meta name="description" content="صيانة معتمدة لجميع أجهزة LG – ثلاجات، غسالات، تكييفات، شاشات، ميكروويف، ديب فريزر. ضمان حقيقي وقطع غيار أصلية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== LG PAGE UNIQUE STYLES ===== */
+    :root {
+      --lg-primary: #a50034;
+      --lg-primary-light: #c8102e;
+      --lg-accent: #e8a000;
+      --lg-dark: #1a1a1a;
+      --lg-gray: #f8f4f5;
+    }
+
+    /* LG Hero - Dark elegant with red accent */
+    .lg-hero {
+      position: relative;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d1325 40%, #4a0d1f 100%);
+      overflow: hidden;
+    }
+    .lg-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(165,0,52,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(200,16,46,0.2) 0%, transparent 50%);
+    }
+    .lg-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.03"><rect width="100" height="100" fill="none" stroke="white" stroke-width="0.5"/></svg>');
+      background-size: 60px 60px;
+    }
+    .lg-hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding: 140px 24px 80px;
+    }
+    .lg-hero-text h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+    .lg-hero-text h1 span {
+      color: var(--lg-primary-light);
+      display: block;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+    }
+    .lg-hero-text p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+    .lg-hero-phones {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .lg-hero-phones .phone-chip {
+      background: rgba(165,0,52,0.2);
+      border: 1px solid rgba(165,0,52,0.5);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+    .lg-hero-phones .phone-chip:hover {
+      background: rgba(165,0,52,0.4);
+      transform: translateY(-2px);
+    }
+    .lg-hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .lg-hero-btns .btn-lg-red {
+      background: linear-gradient(135deg, var(--lg-primary) 0%, var(--lg-primary-light) 100%);
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .lg-hero-btns .btn-lg-red:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(165,0,52,0.4);
+    }
+    .lg-hero-btns .btn-lg-outline {
+      background: transparent;
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: all 0.3s ease;
+    }
+    .lg-hero-btns .btn-lg-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: #fff;
+    }
+    .lg-hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .lg-hero-logo {
+      width: 200px;
+      height: auto;
+      margin-bottom: 32px;
+      filter: drop-shadow(0 8px 32px rgba(165,0,52,0.4));
+      animation: lgPulse 3s ease-in-out infinite;
+    }
+    .lg-hero-badge {
+      background: rgba(165,0,52,0.15);
+      border: 1px solid rgba(165,0,52,0.4);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .lg-hero-badge i {
+      color: var(--lg-primary-light);
+      margin-left: 8px;
+    }
+
+    @keyframes lgPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 8px 32px rgba(165,0,52,0.4)); }
+      50% { transform: scale(1.03); filter: drop-shadow(0 12px 40px rgba(165,0,52,0.6)); }
+    }
+
+    /* LG Services Section */
+    .lg-services {
+      background: var(--lg-gray);
+      padding: 80px 0;
+    }
+    .lg-services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .lg-srv-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 28px;
+      border: 1px solid rgba(165,0,52,0.1);
+      transition: all 0.4s cubic-bezier(.22,1,.36,1);
+      position: relative;
+      overflow: hidden;
+    }
+    .lg-srv-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--lg-primary) 0%, var(--lg-primary-light) 100%);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+    .lg-srv-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 48px rgba(165,0,52,0.12);
+    }
+    .lg-srv-card:hover::before {
+      transform: scaleX(1);
+    }
+    .lg-srv-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, rgba(165,0,52,0.1) 0%, rgba(165,0,52,0.2) 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: var(--lg-primary);
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+    .lg-srv-card:hover .lg-srv-icon {
+      background: linear-gradient(135deg, var(--lg-primary) 0%, var(--lg-primary-light) 100%);
+      color: #fff;
+      transform: rotate(-8deg) scale(1.1);
+    }
+    .lg-srv-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--lg-dark);
+      margin-bottom: 10px;
+    }
+    .lg-srv-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+    .lg-srv-phones a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--lg-primary);
+      transition: color 0.3s ease;
+    }
+    .lg-srv-phones a:hover {
+      color: var(--lg-primary-light);
+      text-decoration: underline;
+    }
+    .lg-srv-phones a::before {
+      content: '📞';
+      font-size: 0.8rem;
+    }
+
+    /* LG Features Strip */
+    .lg-features {
+      background: linear-gradient(135deg, var(--lg-dark) 0%, #2d1325 100%);
+      padding: 60px 0;
+    }
+    .lg-features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+    .lg-feature-item {
+      color: #fff;
+    }
+    .lg-feature-item i {
+      font-size: 2.5rem;
+      color: var(--lg-primary-light);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .lg-feature-item h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .lg-feature-item p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* LG CTA Section */
+    .lg-cta {
+      background: linear-gradient(135deg, var(--lg-primary) 0%, var(--lg-primary-light) 100%);
+      padding: 80px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .lg-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" opacity="0.08"><circle cx="30" cy="30" r="2" fill="white"/></svg>');
+      background-size: 60px 60px;
+    }
+    .lg-cta-content {
+      position: relative;
+      z-index: 2;
+    }
+    .lg-cta h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .lg-cta p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 32px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .lg-cta-phones {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .lg-cta-phones a {
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.4);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+    .lg-cta-phones a:hover {
+      background: rgba(255,255,255,0.35);
+      transform: translateY(-2px);
+    }
+    .lg-cta .btn-white {
+      background: #fff;
+      color: var(--lg-primary);
+      padding: 16px 40px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+    .lg-cta .btn-white:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .lg-hero-content { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+      .lg-hero-btns { justify-content: center; }
+      .lg-hero-phones { justify-content: center; }
+      .lg-services-grid { grid-template-columns: repeat(2, 1fr); }
+      .lg-features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .lg-hero { min-height: auto; }
+      .lg-hero-content { padding: 120px 24px 60px; }
+      .lg-services-grid { grid-template-columns: 1fr; }
+      .lg-features-grid { grid-template-columns: 1fr; gap: 24px; }
+      .lg-hero-logo { width: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WhatsApp Float -->
+  <a class="wa-float" href="https://wa.me/201118367570" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.526 5.864L0 24l6.316-1.497A11.933 11.933 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 0 1-5.027-1.384l-.36-.214-3.742.888.938-3.645-.234-.375A9.801 9.801 0 0 1 2.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/>
+    </svg>
+    تواصل واتساب
+  </a>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="brand">
+          <div class="logo-box">
+            <span class="logo-text"> axperts maintenance </span>
+            <span class="logo-sub">مركز الخدمه و الصيانة</span>
+          </div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="brands.html">الماركات</a></li>
+          <li><a href="index.html#services">خدماتنا</a></li>
+          <li><a href="index.html#appliances">الأجهزة</a></li>
+          <li><a href="index.html#contact" class="nav-cta">اتصل بنا</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- LG Hero -->
+  <section class="lg-hero">
+    <div class="lg-hero-content container">
+      <div class="lg-hero-text">
+        <span class="hero-badge" style="background: rgba(165,0,52,0.2); border-color: var(--lg-primary-light); color: var(--lg-primary-light);">🔧 صيانة معتمدة</span>
+        <h1>صيانة <span>LG</span></h1>
+        <p>فريق متخصص في صيانة جميع أجهزة LG المنزلية. ثلاجات، غسالات، تكييفات، شاشات، ميكروويف، وديب فريزر. ضمان حقيقي وقطع غيار أصلية.</p>
+        <div class="lg-hero-phones">
+          <a class="phone-chip" href="tel:01118367570">📞 01118367570</a>
+          <a class="phone-chip" href="tel:01280004106">📞 01280004106</a>
+        </div>
+        <div class="lg-hero-btns">
+          <a class="btn-lg-red" href="https://wa.me/201118367570" target="_blank">
+            <i class="fab fa-whatsapp"></i> حجز صيانة LG
+          </a>
+          <a class="btn-lg-outline" href="#lg-services">
+            <i class="fas fa-list"></i> خدماتنا
+          </a>
+        </div>
+      </div>
+      <div class="lg-hero-visual">
+        <img src="images/lg_logo.png" alt="LG Logo" class="lg-hero-logo" />
+        <div class="lg-hero-badge">
+          <i class="fas fa-shield-halved"></i> ضمان 12 شهر على الإصلاح
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LG Features Strip -->
+  <section class="lg-features">
+    <div class="container">
+      <div class="lg-features-grid">
+        <div class="lg-feature-item">
+          <i class="fas fa-certificate"></i>
+          <h4>فنيون معتمدون</h4>
+          <p>فريق متخصص في صيانة أجهزة LG</p>
+        </div>
+        <div class="lg-feature-item">
+          <i class="fas fa-shield-halved"></i>
+          <h4>ضمان 12 شهر</h4>
+          <p>ضمان شامل على الإصلاح والقطع</p>
+        </div>
+        <div class="lg-feature-item">
+          <i class="fas fa-clock"></i>
+          <h4>خدمة 24/7</h4>
+          <p>متاحون طوال أيام الأسبوع</p>
+        </div>
+        <div class="lg-feature-item">
+          <i class="fas fa-star"></i>
+          <h4>قطع غيار أصلية</h4>
+          <p>نستخدم فقط قطع LG الأصلية</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LG Services -->
+  <section class="lg-services" id="lg-services">
+    <div class="container">
+      <div class="section-head">
+        <span class="sec-tag" style="background: rgba(165,0,52,0.1); color: var(--lg-primary); border-color: rgba(165,0,52,0.25);">خدمات LG</span>
+        <h2>صيانة جميع أجهزة LG</h2>
+        <p>نوفر خدمات صيانة متكاملة لجميع أجهزة LG المنزلية بأعلى جودة</p>
+      </div>
+
+      <div class="lg-services-grid">
+        <div class="lg-srv-card">
+          <div class="lg-srv-icon"><i class="fas fa-temperature-low"></i></div>
+          <h3>صيانة ثلاجات LG</h3>
+          <p>إصلاح مشاكل التبريد، تغيير الكمبريسور، إصلاح تسريب الغاز، ومشاكل الثلاجة الذكية.</p>
+          <div class="lg-srv-phones">
+            <a href="tel:01118367570">01118367570</a>
+            <a href="tel:01280004106">01280004106</a>
+          </div>
+        </div>
+
+        <div class="lg-srv-card">
+          <div class="lg-srv-icon"><i class="fas fa-tshirt"></i></div>
+          <h3>صيانة غسالات LG</h3>
+          <p>صيانة غسالات أتوماتيك وفوق أتوماتيك – مشاكل الدوران، التصريف، والإلكترونيات.</p>
+          <div class="lg-srv-phones">
+            <a href="tel:01118367570">01118367570</a>
+            <a href="tel:01280004106">01280004106</a>
+          </div>
+        </div>
+
+        <div class="lg-srv-card">
+          <div class="lg-srv-icon"><i class="fas fa-wind"></i></div>
+          <h3>صيانة تكييفات LG</h3>
+          <p>صيانة شاملة لتكييفات LG – تنظيف، شحن غاز، إصلاح أعطال، وصيانة الدوائر الإلكترونية.</p>
+          <div class="lg-srv-phones">
+            <a href="tel:01118367570">01118367570</a>
+            <a href="tel:01280004106">01280004106</a>
+          </div>
+        </div>
+
+        <div class="lg-srv-card">
+          <div class="lg-srv-icon"><i class="fas fa-tv"></i></div>
+          <h3>صيانة شاشات LG</h3>
+          <p>إصلاح شاشات LCD, LED, OLED – مشاكل الصوت والصورة، بورد الجهاز، ومداخل الـ HDMI.</p>
+          <div class="lg-srv-phones">
+            <a href="tel:01118367570">01118367570</a>
+            <a href="tel:01280004106">01280004106</a>
+          </div>
+        </div>
+
+        <div class="lg-srv-card">
+          <div class="lg-srv-icon"><i class="fas fa-wave-square"></i></div>
+          <h3>صيانة ميكروويف LG</h3>
+          <p>إصلاح جميع أعطال أفران الميكروويف LG – مشاكل التسخين، الباب، والإلكترونيات.</p>
+          <div class="lg-srv-phones">
+            <a href="tel:01118367570">01118367570</a>
+            <a href="tel:01280004106">01280004106</a>
+          </div>
+        </div>
+
+        <div class="lg-srv-card">
+          <div class="lg-srv-icon"><i class="fas fa-snowflake"></i></div>
+          <h3>صيانة ديب فريزر LG</h3>
+          <p>إصلاح مشاكل التبريد، تسريب الغاز، تغيير الثرموستات، وصيانة الدوائر الكهربائية.</p>
+          <div class="lg-srv-phones">
+            <a href="tel:01118367570">01118367570</a>
+            <a href="tel:01280004106">01280004106</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LG CTA -->
+  <section class="lg-cta">
+    <div class="lg-cta-content container">
+      <h2>احجز صيانة LG الآن</h2>
+      <p>اتصل بنا الآن واحصل على خصم 20% على أول صيانة لأجهزة LG</p>
+      <div class="lg-cta-phones">
+        <a href="tel:01118367570">📞 01118367570</a>
+        <a href="tel:01280004106">📞 01280004106</a>
+      </div>
+      <a class="btn-white" href="https://wa.me/201118367570" target="_blank">
+        <i class="fab fa-whatsapp"></i> تواصل واتساب
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-disclaimer">
+      <p><i class="fas fa-shield-halved"></i> تنبيه: مركز axperts للصيانة هو مركز مستقل وليس توكيلاً رسمياً لأي شركة.</p>
+    </div>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo-text-footer">axperts</div>
+          <div class="logo-sub-footer">مركز الصيانة المعتمد</div>
+          <p>مركز axperts للصيانة – خبرة تتجاوز 15 عاماً في صيانة الأجهزة المنزلية.</p>
+        </div>
+        <div class="footer-links">
+          <h4>روابط سريعة</h4>
+          <a href="index.html">الرئيسية</a>
+          <a href="brands.html">الماركات</a>
+          <a href="lg.html">صيانة LG</a>
+          <a href="samsung.html">صيانة Samsung</a>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <a href="tel:01118367570">📞 01118367570</a>
+          <a href="tel:01280004106">📞 01280004106</a>
+          <a href="https://wa.me/201118367570" target="_blank">💬 واتساب</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 مركز axperts للصيانة – جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

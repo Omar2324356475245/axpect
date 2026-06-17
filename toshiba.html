@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صيانة Toshiba | مركز axperts للصيانة</title>
+  <meta name="description" content="صيانة معتمدة لجميع أجهزة Toshiba – ثلاجات، غسالات، تكييفات، شاشات، ميكروويف. ضمان حقيقي وقطع غيار أصلية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== TOSHIBA PAGE - Deep Red & Professional ===== */
+    :root { --tos-red: #e60012; --tos-dark: #1a0a0a; --tos-light: #fff0f0; }
+    .tos-hero {
+      position: relative; min-height: 85vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, #1a0a0a 0%, #3d0f0f 50%, #1a0a0a 100%);
+      overflow: hidden;
+    }
+    .tos-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 40% 60%, rgba(230,0,18,0.25) 0%, transparent 55%);
+    }
+    .tos-hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" opacity="0.05"><line x1="0" y1="0" x2="30" y2="30" stroke="white" stroke-width="0.5"/><line x1="30" y1="0" x2="0" y2="30" stroke="white" stroke-width="0.5"/></svg>');
+      background-size: 30px 30px;
+    }
+    .tos-hero-content {
+      position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center; padding: 140px 24px 80px;
+    }
+    .tos-hero-text h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; color: #fff; margin-bottom: 20px; line-height: 1.3; }
+    .tos-hero-text h1 span { color: var(--tos-red); display: block; font-size: clamp(2.5rem, 5vw, 4rem); text-shadow: 0 0 30px rgba(230,0,18,0.3); }
+    .tos-hero-text p { font-size: 1.1rem; color: rgba(255,255,255,0.75); margin-bottom: 32px; line-height: 1.8; }
+    .tos-hero-phones { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .tos-hero-phones .phone-chip { background: rgba(230,0,18,0.2); border: 1px solid rgba(230,0,18,0.5); color: #fff; padding: 12px 24px; border-radius: 50px; font-weight: 700; transition: all 0.3s ease; }
+    .tos-hero-phones .phone-chip:hover { background: rgba(230,0,18,0.4); transform: translateY(-2px); }
+    .tos-hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .tos-hero-btns .btn-tos-red { background: linear-gradient(135deg, var(--tos-red) 0%, #b3000e 100%); color: #fff; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; border: none; cursor: pointer; box-shadow: 0 4px 16px rgba(230,0,18,0.3); }
+    .tos-hero-btns .btn-tos-red:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(230,0,18,0.5); }
+    .tos-hero-btns .btn-tos-outline { background: transparent; color: #fff; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; border: 2px solid rgba(230,0,18,0.4); transition: all 0.3s ease; }
+    .tos-hero-btns .btn-tos-outline:hover { background: rgba(230,0,18,0.1); border-color: var(--tos-red); }
+    .tos-hero-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .tos-hero-logo { width: 220px; height: auto; margin-bottom: 32px; filter: drop-shadow(0 8px 32px rgba(230,0,18,0.4)); animation: tosPulse 3s ease-in-out infinite; }
+    @keyframes tosPulse { 0%, 100% { transform: scale(1); filter: drop-shadow(0 8px 32px rgba(230,0,18,0.4)); } 50% { transform: scale(1.03); filter: drop-shadow(0 12px 40px rgba(230,0,18,0.6)); } }
+    .tos-hero-badge { background: rgba(230,0,18,0.15); border: 1px solid rgba(230,0,18,0.4); color: #fff; padding: 12px 28px; border-radius: 50px; font-size: 0.9rem; font-weight: 700; text-align: center; }
+    .tos-hero-badge i { color: var(--tos-red); margin-left: 8px; }
+
+    /* Toshiba Services - List Layout (like Samsung but different) */
+    .tos-services { background: var(--tos-light); padding: 80px 0; }
+    .tos-services-list { display: flex; flex-direction: column; gap: 16px; max-width: 900px; margin: 0 auto; }
+    .tos-srv-item {
+      display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center;
+      background: #fff; border-radius: 16px; padding: 28px 32px;
+      border: 1px solid rgba(230,0,18,0.08); transition: all 0.4s cubic-bezier(.22,1,.36,1);
+      position: relative; overflow: hidden;
+    }
+    .tos-srv-item::before { content: ''; position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: linear-gradient(180deg, var(--tos-red) 0%, #ff4d5e 100%); transform: scaleY(0); transition: transform 0.4s ease; }
+    .tos-srv-item:hover { transform: translateX(8px); box-shadow: 0 12px 40px rgba(230,0,18,0.1); }
+    .tos-srv-item:hover::before { transform: scaleY(1); }
+    .tos-srv-icon { width: 72px; height: 72px; background: linear-gradient(135deg, rgba(230,0,18,0.08) 0%, rgba(230,0,18,0.15) 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--tos-red); flex-shrink: 0; transition: all 0.3s ease; }
+    .tos-srv-item:hover .tos-srv-icon { background: linear-gradient(135deg, var(--tos-red) 0%, #b3000e 100%); color: #fff; transform: scale(1.1); }
+    .tos-srv-info h3 { font-size: 1.2rem; font-weight: 800; color: var(--tos-dark); margin-bottom: 6px; }
+    .tos-srv-info p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+    .tos-srv-action { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; flex-shrink: 0; }
+    .tos-srv-action a { font-size: 0.85rem; font-weight: 700; color: var(--tos-red); display: inline-flex; align-items: center; gap: 6px; transition: color 0.3s ease; }
+    .tos-srv-action a:hover { color: #b3000e; }
+    .tos-srv-action a::before { content: '📞'; font-size: 0.8rem; }
+    .tos-srv-btn { background: #fff; color: var(--tos-red); padding: 10px 24px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; transition: all 0.3s ease; white-space: nowrap; border: 2px solid var(--tos-red); box-shadow: 0 2px 8px rgba(230,0,18,0.15); }
+    .tos-srv-btn:hover { background: var(--tos-red); color: #fff; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(230,0,18,0.3); }
+
+    /* Toshiba Features */
+    .tos-features { background: linear-gradient(135deg, var(--tos-dark) 0%, #3d0f0f 100%); padding: 60px 0; position: relative; overflow: hidden; }
+    .tos-features::before { content: ''; position: absolute; inset: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="0.5"/></svg>'); background-size: 100px 100px; }
+    .tos-features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; position: relative; z-index: 2; }
+    .tos-feature-item { color: #fff; }
+    .tos-feature-item i { font-size: 2.5rem; color: var(--tos-red); margin-bottom: 16px; display: block; }
+    .tos-feature-item h4 { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; color: #fff; }
+    .tos-feature-item p { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+
+    /* Toshiba CTA */
+    .tos-cta { background: var(--tos-dark); padding: 80px 0; text-align: center; position: relative; overflow: hidden; }
+    .tos-cta::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(230,0,18,0.1) 0%, transparent 70%); pointer-events: none; }
+    .tos-cta-content { position: relative; z-index: 2; }
+    .tos-cta h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; color: #fff; margin-bottom: 16px; }
+    .tos-cta h2 span { color: var(--tos-red); }
+    .tos-cta p { font-size: 1.1rem; color: rgba(255,255,255,0.75); margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .tos-cta-phones { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .tos-cta-phones a { background: rgba(230,0,18,0.1); border: 1px solid rgba(230,0,18,0.3); color: #fff; padding: 14px 28px; border-radius: 50px; font-weight: 800; font-size: 1.1rem; transition: all 0.3s ease; }
+    .tos-cta-phones a:hover { background: rgba(230,0,18,0.2); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(230,0,18,0.2); }
+    .tos-cta .btn-glow { background: linear-gradient(135deg, var(--tos-red) 0%, #ff4d5e 100%); color: #fff; padding: 18px 44px; border-radius: 14px; font-weight: 800; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(230,0,18,0.3); }
+    .tos-cta .btn-glow:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(230,0,18,0.4); }
+
+    @media (max-width: 1024px) { .tos-hero-content { grid-template-columns: 1fr; text-align: center; gap: 40px; } .tos-hero-btns { justify-content: center; } .tos-hero-phones { justify-content: center; } .tos-features-grid { grid-template-columns: repeat(2, 1fr); } .tos-srv-item { grid-template-columns: auto 1fr; } .tos-srv-action { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; margin-top: 12px; } }
+    @media (max-width: 768px) { .tos-hero { min-height: auto; } .tos-hero-content { padding: 120px 24px 60px; } .tos-features-grid { grid-template-columns: 1fr; gap: 24px; } .tos-srv-item { grid-template-columns: 1fr; text-align: center; } .tos-srv-icon { margin: 0 auto; } .tos-srv-action { flex-direction: column; align-items: center; } .tos-hero-logo { width: 160px; } }
+  </style>
+<base target="_blank">
+</head>
+<body>
+  <a class="wa-float" href="https://wa.me/201118367570" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.526 5.864L0 24l6.316-1.497A11.933 11.933 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 0 1-5.027-1.384l-.36-.214-3.742.888.938-3.645-.234-.375A9.801 9.801 0 0 1 2.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/></svg>
+    تواصل واتساب
+  </a>
+  <nav class="navbar" id="navbar"><div class="container"><div class="nav-inner">
+    <a href="index.html" class="brand"><div class="logo-box"><span class="logo-text"> axperts maintenance </span><span class="logo-sub">مركز الخدمه و الصيانة</span></div></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">الرئيسية</a></li><li><a href="brands.html">الماركات</a></li><li><a href="index.html#services">خدماتنا</a></li><li><a href="index.html#appliances">الأجهزة</a></li><li><a href="index.html#contact" class="nav-cta">اتصل بنا</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
+  </div></div></nav>
+
+  <section class="tos-hero"><div class="tos-hero-content container">
+    <div class="tos-hero-text">
+      <span class="hero-badge" style="background: rgba(230,0,18,0.2); border-color: var(--tos-red); color: var(--tos-red);">🔧 صيانة معتمدة</span>
+      <h1>صيانة <span>Toshiba</span></h1>
+      <p>فريق متخصص في صيانة جميع أجهزة Toshiba المنزلية. ثلاجات، غسالات، تكييفات، شاشات، ميكروويف. ضمان حقيقي وقطع غيار أصلية.</p>
+      <div class="tos-hero-phones">
+        <a class="phone-chip" href="tel:01118367570">📞 01118367570</a>
+        <a class="phone-chip" href="tel:01280004106">📞 01280004106</a>
+      </div>
+      <div class="tos-hero-btns">
+        <a class="btn-tos-red" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز صيانة Toshiba</a>
+        <a class="btn-tos-outline" href="#tos-services"><i class="fas fa-list"></i> خدماتنا</a>
+      </div>
+    </div>
+    <div class="tos-hero-visual">
+      <img src="images/toshiba_logo.png" alt="Toshiba Logo" class="tos-hero-logo" />
+      <div class="tos-hero-badge"><i class="fas fa-shield-halved"></i> ضمان 12 شهر على الإصلاح</div>
+    </div>
+  </div></section>
+
+  <section class="tos-features"><div class="container"><div class="tos-features-grid">
+    <div class="tos-feature-item"><i class="fas fa-certificate"></i><h4>فنيون معتمدون</h4><p>فريق متخصص في صيانة أجهزة Toshiba</p></div>
+    <div class="tos-feature-item"><i class="fas fa-shield-halved"></i><h4>ضمان 12 شهر</h4><p>ضمان شامل على الإصلاح والقطع</p></div>
+    <div class="tos-feature-item"><i class="fas fa-clock"></i><h4>خدمة 24/7</h4><p>متاحون طوال أيام الأسبوع</p></div>
+    <div class="tos-feature-item"><i class="fas fa-star"></i><h4>قطع غيار أصلية</h4><p>نستخدم فقط قطع Toshiba الأصلية</p></div>
+  </div></div></section>
+
+  <section class="tos-services" id="tos-services"><div class="container">
+    <div class="section-head"><span class="sec-tag" style="background: rgba(230,0,18,0.1); color: var(--tos-red); border-color: rgba(230,0,18,0.25);">خدمات Toshiba</span><h2>صيانة جميع أجهزة Toshiba</h2><p>نوفر خدمات صيانة متكاملة لجميع أجهزة Toshiba المنزلية بأعلى جودة</p></div>
+    <div class="tos-services-list">
+      <div class="tos-srv-item"><div class="tos-srv-icon"><i class="fas fa-temperature-low"></i></div><div class="tos-srv-info"><h3>صيانة ثلاجات Toshiba</h3><p>إصلاح مشاكل التبريد، تغيير الكمبريسور، إصلاح تسريب الغاز، ومشاكل الثلاجة الذكية.</p></div><div class="tos-srv-action"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a><a class="tos-srv-btn" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز</a></div></div>
+      <div class="tos-srv-item"><div class="tos-srv-icon"><i class="fas fa-tshirt"></i></div><div class="tos-srv-info"><h3>صيانة غسالات Toshiba</h3><p>صيانة غسالات أتوماتيك وفوق أتوماتيك – مشاكل الدوران، التصريف، والإلكترونيات.</p></div><div class="tos-srv-action"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a><a class="tos-srv-btn" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز</a></div></div>
+      <div class="tos-srv-item"><div class="tos-srv-icon"><i class="fas fa-wind"></i></div><div class="tos-srv-info"><h3>صيانة تكييفات Toshiba</h3><p>صيانة شاملة لتكييفات Toshiba – تنظيف، شحن غاز، إصلاح أعطال، وصيانة الدوائر الإلكترونية.</p></div><div class="tos-srv-action"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a><a class="tos-srv-btn" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز</a></div></div>
+      <div class="tos-srv-item"><div class="tos-srv-icon"><i class="fas fa-tv"></i></div><div class="tos-srv-info"><h3>صيانة شاشات Toshiba</h3><p>إصلاح شاشات LCD, LED – مشاكل الصوت والصورة، بورد الجهاز، ومداخل الـ HDMI.</p></div><div class="tos-srv-action"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a><a class="tos-srv-btn" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز</a></div></div>
+      <div class="tos-srv-item"><div class="tos-srv-icon"><i class="fas fa-wave-square"></i></div><div class="tos-srv-info"><h3>صيانة ميكروويف Toshiba</h3><p>إصلاح جميع أعطال أفران الميكروويف Toshiba – مشاكل التسخين، الباب، والإلكترونيات.</p></div><div class="tos-srv-action"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a><a class="tos-srv-btn" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز</a></div></div>
+      <div class="tos-srv-item"><div class="tos-srv-icon"><i class="fas fa-snowflake"></i></div><div class="tos-srv-info"><h3>صيانة ديب فريزر Toshiba</h3><p>إصلاح مشاكل التبريد، تسريب الغاز، تغيير الثرموستات، وصيانة الدوائر الكهربائية.</p></div><div class="tos-srv-action"><a href="tel:01118367570">01118367570</a><a href="tel:01280004106">01280004106</a><a class="tos-srv-btn" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> حجز</a></div></div>
+    </div>
+  </div></section>
+
+  <section class="tos-cta"><div class="tos-cta-content container">
+    <h2>احجز صيانة <span>Toshiba</span> الآن</h2><p>اتصل بنا الآن واحصل على خصم 20% على أول صيانة لأجهزة Toshiba</p>
+    <div class="tos-cta-phones"><a href="tel:01118367570">📞 01118367570</a><a href="tel:01280004106">📞 01280004106</a></div>
+    <a class="btn-glow" href="https://wa.me/201118367570" target="_blank"><i class="fab fa-whatsapp"></i> تواصل واتساب</a>
+  </div></section>
+
+  <footer class="footer">
+    <div class="footer-disclaimer"><p><i class="fas fa-shield-halved"></i> تنبيه: مركز axperts للصيانة هو مركز مستقل وليس توكيلاً رسمياً لأي شركة.</p></div>
+    <div class="container"><div class="footer-inner">
+      <div class="footer-brand"><div class="logo-text-footer">axperts</div><div class="logo-sub-footer">مركز الصيانة المعتمد</div><p>مركز axperts للصيانة – خبرة تتجاوز 15 عاماً في صيانة الأجهزة المنزلية.</p></div>
+      <div class="footer-links"><h4>روابط سريعة</h4><a href="index.html">الرئيسية</a><a href="brands.html">الماركات</a><a href="lg.html">صيانة LG</a><a href="samsung.html">صيانة Samsung</a></div>
+      <div class="footer-contact"><h4>تواصل معنا</h4><a href="tel:01118367570">📞 01118367570</a><a href="tel:01280004106">📞 01280004106</a><a href="https://wa.me/201118367570" target="_blank">💬 واتساب</a></div>
+    </div></div>
+    <div class="footer-bottom"><p>© 2025 مركز axperts للصيانة – جميع الحقوق محفوظة</p></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

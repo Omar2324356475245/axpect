@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز axperts للصيانة | الماركات المعتمدة</title>
+  <meta name="description" content="صيانة معتمدة لجميع الماركات العالمية – ثلاجات، غسالات، تكييفات، شاشات، وأكثر." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== BRANDS PAGE STYLES ===== */
+    /* ===== BRANDS HERO ===== */
+    .brands-hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .brands-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .brands-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .brands-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(13, 27, 46, 0.92) 0%,
+        rgba(26, 58, 92, 0.85) 40%,
+        rgba(13, 27, 46, 0.75) 100%
+      );
+      z-index: 1;
+    }
+    .brands-hero-overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.05)"/></svg>');
+      background-size: 40px 40px;
+      opacity: 0.5;
+    }
+    .brands-hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 140px 24px 80px;
+    }
+    .brands-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .brands-hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      line-height: 1.8;
+    }
+    .brands-hero-phones {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brands-hero-phones .phone-chip {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+    }
+    .brands-hero-phones .phone-chip:hover {
+      background: rgba(255,255,255,0.25);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    /* ===== BRANDS GRID ===== */
+    .brands-section {
+      padding: 80px 0;
+      background: var(--gray);
+    }
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 28px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ===== UNIFIED BRAND CARD ===== */
+    .brand-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px;
+      text-align: center;
+      border: 2px solid var(--border);
+      transition: all 0.4s cubic-bezier(.22,1,.36,1);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .brand-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 5px;
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+    .brand-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+    .brand-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Brand Logo */
+    .brand-logo {
+      height: 70px;
+      width: auto;
+      max-width: 180px;
+      margin-bottom: 20px;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    .brand-card:hover .brand-logo {
+      transform: scale(1.05);
+    }
+
+    /* Brand Name */
+    .brand-name {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    /* Brand Tagline */
+    .brand-tagline {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    /* Brand Services Tags */
+    .brand-services {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .brand-services span {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Brand Button */
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      margin-top: auto;
+    }
+    .brand-btn i {
+      font-size: 0.9rem;
+    }
+    .brand-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ===== INDIVIDUAL BRAND COLORS ===== */
+    /* LG */
+    .brand-card.lg::before { background: linear-gradient(90deg, #a50034 0%, #c8102e 100%); }
+    .brand-card.lg:hover { border-color: rgba(168,16,46,0.3); }
+    .brand-card.lg .brand-name { color: #a50034; }
+    .brand-card.lg .brand-services span { background: rgba(168,16,46,0.08); color: #a50034; }
+    .brand-card.lg .brand-btn { background: linear-gradient(135deg, #a50034 0%, #c8102e 100%); color: #fff; }
+    .brand-card.lg .brand-btn:hover { box-shadow: 0 8px 24px rgba(168,16,46,0.35); }
+
+    /* Samsung */
+    .brand-card.samsung::before { background: linear-gradient(90deg, #1428a0 0%, #1c4fd9 100%); }
+    .brand-card.samsung:hover { border-color: rgba(20,40,160,0.3); }
+    .brand-card.samsung .brand-name { color: #1428a0; }
+    .brand-card.samsung .brand-services span { background: rgba(20,40,160,0.08); color: #1428a0; }
+    .brand-card.samsung .brand-btn { background: linear-gradient(135deg, #1428a0 0%, #1c4fd9 100%); color: #fff; }
+    .brand-card.samsung .brand-btn:hover { box-shadow: 0 8px 24px rgba(20,40,160,0.35); }
+
+    /* Bosch */
+    .brand-card.bosch::before { background: linear-gradient(90deg, #e60012 0%, #b3000e 100%); }
+    .brand-card.bosch:hover { border-color: rgba(230,0,18,0.3); }
+    .brand-card.bosch .brand-name { color: #e60012; }
+    .brand-card.bosch .brand-services span { background: rgba(230,0,18,0.08); color: #e60012; }
+    .brand-card.bosch .brand-btn { background: linear-gradient(135deg, #e60012 0%, #b3000e 100%); color: #fff; }
+    .brand-card.bosch .brand-btn:hover { box-shadow: 0 8px 24px rgba(230,0,18,0.35); }
+
+    /* Thomson */
+    .brand-card.thomson::before { background: linear-gradient(90deg, #ff6b35 0%, #e55a2b 100%); }
+    .brand-card.thomson:hover { border-color: rgba(255,107,53,0.3); }
+    .brand-card.thomson .brand-name { color: #ff6b35; }
+    .brand-card.thomson .brand-services span { background: rgba(255,107,53,0.08); color: #ff6b35; }
+    .brand-card.thomson .brand-btn { background: linear-gradient(135deg, #ff6b35 0%, #e55a2b 100%); color: #fff; }
+    .brand-card.thomson .brand-btn:hover { box-shadow: 0 8px 24px rgba(255,107,53,0.35); }
+
+    /* Toshiba */
+    .brand-card.toshiba::before { background: linear-gradient(90deg, #e60012 0%, #b3000e 100%); }
+    .brand-card.toshiba:hover { border-color: rgba(230,0,18,0.3); }
+    .brand-card.toshiba .brand-name { color: #e60012; }
+    .brand-card.toshiba .brand-services span { background: rgba(230,0,18,0.08); color: #e60012; }
+    .brand-card.toshiba .brand-btn { background: linear-gradient(135deg, #e60012 0%, #b3000e 100%); color: #fff; }
+    .brand-card.toshiba .brand-btn:hover { box-shadow: 0 8px 24px rgba(230,0,18,0.35); }
+
+    /* Technogaz */
+    .brand-card.technogaz::before { background: linear-gradient(90deg, #00a651 0%, #008f45 100%); }
+    .brand-card.technogaz:hover { border-color: rgba(0,166,81,0.3); }
+    .brand-card.technogaz .brand-name { color: #00a651; }
+    .brand-card.technogaz .brand-services span { background: rgba(0,166,81,0.08); color: #00a651; }
+    .brand-card.technogaz .brand-btn { background: linear-gradient(135deg, #00a651 0%, #008f45 100%); color: #fff; }
+    .brand-card.technogaz .brand-btn:hover { box-shadow: 0 8px 24px rgba(0,166,81,0.35); }
+
+    /* Elba */
+    .brand-card.elba::before { background: linear-gradient(90deg, #6b2c91 0%, #8b3db8 100%); }
+    .brand-card.elba:hover { border-color: rgba(107,44,145,0.3); }
+    .brand-card.elba .brand-name { color: #6b2c91; }
+    .brand-card.elba .brand-services span { background: rgba(107,44,145,0.08); color: #6b2c91; }
+    .brand-card.elba .brand-btn { background: linear-gradient(135deg, #6b2c91 0%, #8b3db8 100%); color: #fff; }
+    .brand-card.elba .brand-btn:hover { box-shadow: 0 8px 24px rgba(107,44,145,0.35); }
+
+    /* Union Air */
+    .brand-card.unionair::before { background: linear-gradient(90deg, #0066b3 0%, #0085e0 100%); }
+    .brand-card.unionair:hover { border-color: rgba(0,102,179,0.3); }
+    .brand-card.unionair .brand-name { color: #0066b3; }
+    .brand-card.unionair .brand-services span { background: rgba(0,102,179,0.08); color: #0066b3; }
+    .brand-card.unionair .brand-btn { background: linear-gradient(135deg, #0066b3 0%, #0085e0 100%); color: #fff; }
+    .brand-card.unionair .brand-btn:hover { box-shadow: 0 8px 24px rgba(0,102,179,0.35); }
+
+    /* Hoover */
+    .brand-card.hoover::before { background: linear-gradient(90deg, #e31837 0%, #b31229 100%); }
+    .brand-card.hoover:hover { border-color: rgba(227,24,55,0.3); }
+    .brand-card.hoover .brand-name { color: #e31837; }
+    .brand-card.hoover .brand-services span { background: rgba(227,24,55,0.08); color: #e31837; }
+    .brand-card.hoover .brand-btn { background: linear-gradient(135deg, #e31837 0%, #b31229 100%); color: #fff; }
+    .brand-card.hoover .brand-btn:hover { box-shadow: 0 8px 24px rgba(227,24,55,0.35); }
+
+    /* Sharp */
+    .brand-card.sharp::before { background: linear-gradient(90deg, #e60012 0%, #b3000e 100%); }
+    .brand-card.sharp:hover { border-color: rgba(230,0,18,0.3); }
+    .brand-card.sharp .brand-name { color: #e60012; }
+    .brand-card.sharp .brand-services span { background: rgba(230,0,18,0.08); color: #e60012; }
+    .brand-card.sharp .brand-btn { background: linear-gradient(135deg, #e60012 0%, #b3000e 100%); color: #fff; }
+    .brand-card.sharp .brand-btn:hover { box-shadow: 0 8px 24px rgba(230,0,18,0.35); }
+
+    /* Responsive */
+    @media (max-width: 1400px) { .brands-grid { grid-template-columns: repeat(4, 1fr) !important; } }
+    @media (max-width: 1100px) { .brands-grid { grid-template-columns: repeat(3, 1fr) !important; } }
+    @media (max-width: 900px) { .brands-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+    @media (max-width: 768px) {
+      .brands-grid { grid-template-columns: 1fr !important; gap: 24px; }
+      .brand-card { padding: 36px 24px; }
+      .brand-logo { height: 60px; }
+      .brand-name { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WhatsApp Float -->
+  <a class="wa-float" href="https://wa.me/201118367570" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.526 5.864L0 24l6.316-1.497A11.933 11.933 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 0 1-5.027-1.384l-.36-.214-3.742.888.938-3.645-.234-.375A9.801 9.801 0 0 1 2.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/>
+    </svg>
+    تواصل واتساب
+  </a>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="brand">
+          <div class="logo-box">
+            <span class="logo-text"> axperts maintenance </span>
+            <span class="logo-sub">مركز الخدمه و الصيانة</span>
+          </div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="brands.html" class="active-link">الماركات</a></li>
+          <li><a href="index.html#services">خدماتنا</a></li>
+          <li><a href="index.html#appliances">الأجهزة</a></li>
+          <li><a href="index.html#why">من نحن</a></li>
+          <li><a href="index.html#contact" class="nav-cta">اتصل بنا</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Brands Hero -->
+  <section class="brands-hero">
+    <div class="brands-hero-bg">
+      <img src="./images/appliances.png" alt="أجهزة منزلية" loading="eager" />
+      <div class="brands-hero-overlay"></div>
+    </div>
+    <div class="brands-hero-content container">
+      <span class="hero-badge">🏆 مركز الخدمه و الصيانة رقم 1</span>
+      <h1>الماركات المعتمدة</h1>
+      <p>صيانة احترافية معتمدة لجميع الماركات العالمية بأعلى جودة وضمان حقيقي</p>
+      <div class="brands-hero-phones">
+        <a class="phone-chip" href="tel:01118367570">📞 01118367570</a>
+        <a class="phone-chip" href="tel:01280004106">📞 01280004106</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands Grid -->
+  <section class="brands-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="sec-tag">الماركات</span>
+        <h2>اختر الماركة التي تريد صيانتها</h2>
+        <p>نقدم خدمات صيانة متخصصة لجميع الماركات العالمية بأيدي فنيين معتمدين</p>
+      </div>
+
+      <div class="brands-grid">
+        <!-- LG Card -->
+        <a href="lg.html" class="brand-card lg">
+          <img src="images/lg_logo.png" alt="LG Logo" class="brand-logo" />
+          <div class="brand-name">LG</div>
+          <div class="brand-tagline">صيانة معتمدة لجميع أجهزة إل جي</div>
+          <div class="brand-services">
+            <span>ثلاجات</span>
+            <span>غسالات</span>
+            <span>تكييفات</span>
+            <span>شاشات</span>
+            <span>ميكروويف</span>
+            <span>ديب فريزر</span>
+          </div>
+          <div class="brand-btn">
+            <i class="fas fa-tools"></i> صيانة LG
+          </div>
+        </a>
+
+        <!-- Samsung Card -->
+        <a href="samsung.html" class="brand-card samsung">
+          <img src="images/samsung_logo.png" alt="Samsung Logo" class="brand-logo" />
+          <div class="brand-name">SAMSUNG</div>
+          <div class="brand-tagline">صيانة معتمدة لجميع أجهزة سامسونج</div>
+          <div class="brand-services">
+            <span>ثلاجات</span>
+            <span>غسالات</span>
+            <span>تكييفات</span>
+            <span>شاشات</span>
+            <span>بوتاجازات</span>
+            <span>سخانات</span>
+          </div>
+          <div class="brand-btn">
+            <i class="fas fa-tools"></i> صيانة Samsung
+          </div>
+        </a>
+
+        <!-- Bosch Card -->
+        <a href="bosch.html" class="brand-card bosch">
+          <img src="images/bosch_logo.png" alt="Bosch Logo" class="brand-logo" />
+          <div class="brand-name">BOSCH</div>
+          <div class="brand-tagline">صيانة معتمدة لجميع أجهزة بوش</div>
+          <div class="brand-services">
+            <span>ثلاجات</span>
+            <span>غسالات</span>
+            <span>بوتاجازات</span>
+            <span>شاشات</span>
+            <span>ميكروويف</span>
+            <span>ديب فريزر</span>
+          </div>
+          <div class="brand-btn">
+            <i class="fas fa-tools"></i> صيانة Bosch
+          </div>
+        </a>
+
+        <!-- Thomson Card -->
+        <a href="thomson.html" class="brand-card thomson">
+          <img src="images/thomson_logo.png" alt="Thomson Logo" class="brand-logo" />
+          <div class="brand-name">THOMSON</div>
+          <div class="brand-tagline">صيانة معتمدة لجميع أجهزة طومسون</div>
+          <div class="brand-services">
+            <span>ثلاجات</span>
+            <span>غسالات</span>
+            <span>تكييفات</span>
+            <span>شاشات</span>
+            <span>ميكروويف</span>
+            <span>ديب فريزر</span>
+          </div>
+          <div class="brand-btn">
+            <i class="fas fa-tools"></i> صيانة Thomson
+          </div>
+        </a>
+
+        <!-- Toshiba Card -->
+        <a href="toshiba.html" class="brand-card toshiba">
+          <img src="images/toshiba_logo.png" alt="Toshiba Logo" class="brand-logo" />
+          <div class="brand-name">TOSHIBA</div>
+          <div class="brand-tagline">صيانة معتمدة لجميع أجهزة توشيبا</div>
+          <div class="brand-services">
+            <span>ثلاجات</span>
+            <span>غسالات</span>
+            <span>تكييفات</span>
+            <span>شاشات</span>
+            <span>ميكروويف</span>
+            <span>ديب فريزر</span>
+          </div>
+          <div class="brand-btn">
+            <i class="fas fa-tools"></i> صيانة Toshiba
+          </div>
+        </a>
+
+        <!-- Technogaz Card -->
+        <a href="technogaz.html" class="brand-card technogaz">
+          <img src="images/technogaz_logo.png" alt="Technogaz Logo" class="brand-logo" />
+          <div class="brand-name">TECHNOGAZ</div>
+          <div class="brand-tagline">صيانة معتمدة لجميع أجهزة تكنو جاز</div>
+          <div class="brand-services">
+            <span>بوتاجازات</span>
+            <span>أفران</span>
+            <span>شفاطات</span>
+            <span>سخانات</span>
+            <span>غسالات أطباق</span>
+            <span>مدافئ</span>
+          </div>
+          <div class="brand-btn">
+            <i class="fas fa-tools"></i> صيانة Technogaz
+          </div>
+        </a>
+
+        <!-- Elba Card -->
+        <a href="elba.html" class="brand-card elba">
+          <img src="images/elba_logo.png" alt="Elba Logo" class="brand-logo" />
+          <div class="brand-name">ELBA</div>
+          <div class="brand-tagline">صيانة معتمدة لجميع أجهزة إلبا</div>
+          <div class="brand-services">
+            <span>ثلاجات</span>
+            <span>غسالات</span>
+            <span>بوتاجازات</span>
+            <span>شاشات</span>
+            <span>ميكروويف</span>
+            <span>ديب فريزر</span>
+          </div>
+          <div class="brand-btn">
+            <i class="fas fa-tools"></i> صيانة Elba
+          </div>
+        </a>
+
+        <!-- Union Air Card -->
+        <a href="unionair.html" class="brand-card unionair">
+          <img src="images/unionair_logo.png" alt="Union Air Logo" class="brand-logo" />
+          <div class="brand-name">UNION AIR</div>
+          <div class="brand-tagline">صيانة معتمدة لجميع أجهزة يونيون اير</div>
+          <div class="brand-services">
+            <span>ثلاجات</span>
+            <span>غسالات</span>
+            <span>تكييفات</span>
+            <span>شاشات</span>
+            <span>بوتاجازات</span>
+            <span>سخانات</span>
+          </div>
+          <div class="brand-btn">
+            <i class="fas fa-tools"></i> صيانة Union Air
+          </div>
+        </a>
+        <!-- Hoover Card -->
+        <a href="hoover.html" class="brand-card hoover">
+          <img src="images/hoover_logo.png" alt="Hoover Logo" class="brand-logo" />
+          <div class="brand-name">HOOVER</div>
+          <div class="brand-tagline">صيانة معتمدة لجميع أجهزة هوفر</div>
+          <div class="brand-services">
+            <span>مكانس</span>
+            <span>غسالات</span>
+            <span>مكاوي</span>
+            <span>مكنسات بخار</span>
+            <span>مجففات</span>
+            <span>تنظيف</span>
+          </div>
+          <div class="brand-btn">
+            <i class="fas fa-tools"></i> صيانة Hoover
+          </div>
+        </a>
+
+        <!-- Sharp Card -->
+        <a href="sharp.html" class="brand-card sharp">
+          <img src="images/sharp_logo.png" alt="Sharp Logo" class="brand-logo" />
+          <div class="brand-name">SHARP</div>
+          <div class="brand-tagline">صيانة معتمدة لجميع أجهزة شارب</div>
+          <div class="brand-services">
+            <span>ثلاجات</span>
+            <span>غسالات</span>
+            <span>تكييفات</span>
+            <span>شاشات</span>
+            <span>ميكروويف</span>
+            <span>ديب فريزر</span>
+          </div>
+          <div class="brand-btn">
+            <i class="fas fa-tools"></i> صيانة Sharp
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-disclaimer">
+      <p><i class="fas fa-shield-halved"></i> تنبيه: مركز axperts للصيانة هو مركز مستقل وليس توكيلاً رسمياً لأي شركة.</p>
+    </div>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo-text-footer">axperts</div>
+          <div class="logo-sub-footer">مركز الصيانة المعتمد</div>
+          <p>مركز axperts للصيانة – خبرة تتجاوز 15 عاماً في صيانة الأجهزة المنزلية.</p>
+        </div>
+        <div class="footer-links">
+          <h4>روابط سريعة</h4>
+          <a href="index.html">الرئيسية</a>
+          <a href="brands.html">الماركات</a>
+          <a href="index.html#services">خدماتنا</a>
+          <a href="index.html#contact">اتصل بنا</a>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <a href="tel:01118367570">📞 01118367570</a>
+          <a href="tel:01280004106">📞 01280004106</a>
+          <a href="https://wa.me/201118367570" target="_blank">💬 واتساب</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 مركز axperts للصيانة – جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
